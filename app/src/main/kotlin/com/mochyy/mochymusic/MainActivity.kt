@@ -875,18 +875,26 @@ class MainActivity : ComponentActivity() {
                 )
                 val swipeToSong by rememberPreference(SwipeToSongKey, false)
 
-                val setupCompleted by rememberPreference(com.mochyy.mochymusic.constants.SetupCompletedKey, false)
-                val modulePackPrompted by rememberPreference(com.mochyy.mochymusic.constants.ModulePackPromptedKey, false)
+                // KM Music personal build: skip all first-run setup, terms, profile selection and module-pack prompts.
+                val setupCompleted = true
+                val modulePackPrompted = true
                 var forceShowSetup by remember { mutableStateOf(false) }
-                // seeded once per process since a restored backup can say setup is done on an install that never showed the wizard, kept as state so finishing the wizard dismisses it right away
-                var onboardedHere by remember { mutableStateOf(hasOnboardedOnThisInstall(context)) }
-                // with more than one profile, who's listening is asked before the intro plays
-                var choosingProfile by remember { mutableStateOf(com.mochyy.mochymusic.ui.screens.profiles.ProfileGate.needed(context)) }
+                var onboardedHere by remember { mutableStateOf(true) }
+                var choosingProfile by remember { mutableStateOf(false) }
                 val profileSheet = remember { com.mochyy.mochymusic.ui.screens.profiles.ProfileSheetController() }
                 val profileQuickPopup = remember { com.mochyy.mochymusic.ui.screens.profiles.ProfileQuickPopupController() }
-                // a restore from setup restarts mochy with setup already marked done, so setup comes back once for the tutorial and the card
-                var finishingSetup by remember { mutableStateOf(com.mochyy.mochymusic.viewmodels.OnboardingViewModel.isResumingAfterRestore(context)) }
+                var finishingSetup by remember { mutableStateOf(false) }
                 var showModulePackPrompt by remember { mutableStateOf(false) }
+
+                LaunchedEffect(Unit) {
+                    markOnboardedOnThisInstall(context)
+                    dataStore.updateData { prefs ->
+                        prefs.toMutablePreferences().apply {
+                            set(com.mochyy.mochymusic.constants.SetupCompletedKey, true)
+                            set(com.mochyy.mochymusic.constants.ModulePackPromptedKey, true)
+                        }
+                    }
+                }
 
                 // Existing users updating to BYOS without any modulepack installed are sent once to the modulepack picker
                 LaunchedEffect(setupCompleted, onboardedHere, modulePackPrompted) {
