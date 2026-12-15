@@ -89,7 +89,7 @@ private val RiseEasing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
 
 @Composable
 internal fun TermsPage(
-    // 0 while the wipe still covers the page, 1 once it's gone; mochy pops up as it uncovers her
+    // 0 while the transition covers the page, 1 once the KM Music brand is revealed
     entrance: () -> Float,
     onAgree: () -> Unit,
 ) {
@@ -108,7 +108,7 @@ internal fun TermsPage(
                 .padding(horizontal = side)
                 .padding(top = Onb.TopClearance + 4.dp),
         ) {
-            PoppingMascot(R.drawable.mochy_reading, entrance)
+            KmTermsBrand(entrance)
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.terms_of_use_title),
@@ -166,39 +166,23 @@ internal fun TermsPage(
     }
 }
 
-/** mochy, [picture] being one of her drawings, gliding up a little in place as she fades in, her shoulders melting into the page */
+/** KM Music brand mark revealed with the onboarding transition. */
 @Composable
-internal fun PoppingMascot(
-    @DrawableRes picture: Int,
-    entrance: () -> Float = { 1f },
-    width: Dp = MascotWidth,
-    modifier: Modifier = Modifier,
-) {
-    val pop = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        snapshotFlow { entrance() > 0.3f }.first { it }
-        pop.animateTo(1f, tween(640, easing = RiseEasing))
-    }
-    Image(
-        painter = rememberResourcePainter(picture),
-        contentDescription = null,
-        contentScale = ContentScale.Fit,
-        modifier = modifier
-            .size(width, width * MascotAspect)
-            .graphicsLayer {
-                val p = pop.value
-                translationY = (1f - p) * 34.dp.toPx()
-                alpha = p.coerceIn(0f, 1f)
-                // the picture and its fade are two draws, faded together without an offscreen pass
-                compositingStrategy = CompositingStrategy.ModulateAlpha
-            }
-            .drawWithCache {
-                val fade = Brush.verticalGradient(0.66f to Color.Transparent, 1f to Onb.Page)
-                onDrawWithContent {
-                    drawContent()
-                    drawRect(fade)
-                }
-            },
+private fun KmTermsBrand(entrance: () -> Float) {
+    val alpha = animateFloatAsState(
+        targetValue = entrance().coerceIn(0f, 1f),
+        animationSpec = tween(420),
+        label = "kmTermsBrand",
+    )
+    Text(
+        text = "KM MUSIC",
+        color = Color(0xFF22D69A),
+        fontSize = 18.sp,
+        fontWeight = FontWeight.ExtraBold,
+        letterSpacing = 4.sp,
+        modifier = Modifier
+            .padding(bottom = 4.dp)
+            .graphicsLayer { this.alpha = alpha.value },
     )
 }
 
