@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="onb_terms_updated">Atualizado em %1$s</string>
+    <string name="onb_terms_read_first">Leia até ao fim para continuar</string>
+    <string name="onb_terms_agree">Li tudo e concordo</string>
+    <string name="onb_continue_button">Continuar</string>
     <string name="onb_welcome_title">Bem-vindo à\nKM Music!</string>
     <string name="onb_import_backup_desc">se tiver um ficheiro de cópia de segurança compatível</string>
     <string name="onb_restart_once">A KM Music vai reiniciar uma vez para concluir a configuração. Até já!</string>
