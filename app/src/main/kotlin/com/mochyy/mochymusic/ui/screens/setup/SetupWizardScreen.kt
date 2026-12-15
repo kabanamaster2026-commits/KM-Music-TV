@@ -174,7 +174,7 @@ fun SetupWizardScreen(
             cardNumber = profile.cardNumber ?: vm.cardNumber,
             joinedText = vm.joinedText(profile.joinedEpochDay),
         )
-        history.add(if (essentials.hasOne()) Step.TutorialEditor else Step.ModulePack)
+        history.add(Step.TutorialEditor)
     }
 
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { picked ->
@@ -375,12 +375,12 @@ fun SetupWizardScreen(
 
     // someone who already has an essential pack (setup run again, say) goes straight on to the tutorial
     fun afterSettings(replaceCurrent: Boolean = false) {
-        scope.launch { go(if (essentials.hasOne()) Step.TutorialEditor else Step.ModulePack, replaceCurrent = replaceCurrent) }
+        go(Step.TutorialEditor, replaceCurrent = replaceCurrent)
     }
 
-    // after hello: the blur warning only on a phone that struggles with it, then on to the packs
+    // keep the first launch short: optional performance warnings and add-on packs are available later
     fun afterHello() {
-        if (vm.blur?.verdict == BlurCapability.Verdict.Laggy) go(Step.BlurWarning, replaceCurrent = true) else afterSettings(replaceCurrent = true)
+        go(Step.TutorialEditor, replaceCurrent = true)
     }
 
     BackHandler(enabled = !browserWanted) {
@@ -443,7 +443,7 @@ fun SetupWizardScreen(
                                 entrance = { if (wiping) (wipe.value - CurtainSpan).coerceIn(0f, 1f) else 1f },
                                 onAgree = {
                                     vm.acceptTerms(AppTermsVersion)
-                                    go(Step.BeforeThat)
+                                    go(Step.Profile)
                                 },
                             )
 
