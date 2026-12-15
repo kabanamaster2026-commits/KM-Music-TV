@@ -15,7 +15,7 @@
     <string name="mood_and_genres">Tom e Géneros</string>
     <string name="account">Conta</string>
     <string name="quick_picks">Escolhas rápidas</string>
-    <string name="quick_picks_empty">Ouça músicas para gerar as escolhas rápidas</string>
+    <string name="quick_picks_empty">Ouve músicas para gerar as escolhas rápidas</string>
     <string name="forgotten_favorites">Favoritas esquecidas</string>
     <string name="keep_listening">Continuar a ouvir</string>
     <string name="your_youtube_playlists">Listas de reprodução YouTube</string>
@@ -48,13 +48,13 @@
     <string name="library_artist_empty">Os artistas da biblioteca aparecerão aqui</string>
     <string name="library_album_empty">Os álbuns da biblioteca aparecerão aqui</string>
     <string name="library_playlist_empty">As listas de reprodução aparecerão aqui</string>
-    <string name="from_your_library">Da sua biblioteca</string>
+    <string name="from_your_library">Da tua biblioteca</string>
     <string name="other_versions">Outras versões</string>
     <string name="liked_songs">Músicas de que gosto</string>
     <string name="downloaded_songs">Músicas transferidas</string>
     <string name="playlist_is_empty">A lista de reprodução está vazia</string>
-    <string name="remove_download_playlist_confirm">Deseja remover do armazenamento das \"Músicas Transferidas\" todas as músicas da lista de reprodução \"%s\"?</string>
-    <string name="delete_playlist_confirm">Deseja eliminar a lista de reprodução \"%s\"?</string>
+    <string name="remove_download_playlist_confirm">Queres remover do armazenamento das \"Músicas Transferidas\" todas as músicas da lista de reprodução \"%s\"?</string>
+    <string name="delete_playlist_confirm">Queres eliminar a lista de reprodução \"%s\"?</string>
     <string name="retry">Tentar novamente</string>
     <string name="radio">Rádio</string>
     <string name="shuffle">Misturar</string>
@@ -226,7 +226,7 @@
     <string name="enable_proxy">Ativar proxy</string>
     <string name="proxy_type">Tipo de proxy</string>
     <string name="proxy_url">URL do proxy</string>
-    <string name="restart_to_take_effect">Reinicie para aplicar</string>
+    <string name="restart_to_take_effect">Reinicia para aplicar</string>
     <string name="player_and_audio">Reprodução e áudio</string>
     <string name="audio_quality">Qualidade do áudio</string>
     <string name="audio_quality_auto">Automática</string>
@@ -234,7 +234,7 @@
     <string name="audio_quality_low">Baixa</string>
     <string name="queue">Fila</string>
     <string name="persistent_queue">Fila persistente</string>
-    <string name="persistent_queue_desc">Restaurar a sua última fila quando a aplicação inicia</string>
+    <string name="persistent_queue_desc">Restaurar a tua última fila quando a aplicação inicia</string>
     <string name="auto_load_more">Carregar mais músicas automaticamente</string>
     <string name="auto_load_more_desc">Se possível, adicionar mais músicas automaticamente quando é atingido o fim da fila</string>
     <string name="skip_silence">Ignorar silêncio</string>
@@ -259,11 +259,11 @@
     <string name="listen_history">Histórico de reprodução</string>
     <string name="pause_listen_history">Pausar histórico de reprodução</string>
     <string name="clear_listen_history">Limpar histórico de reprodução</string>
-    <string name="clear_listen_history_confirm">Deseja limpar todo o histórico de reprodução?</string>
+    <string name="clear_listen_history_confirm">Queres limpar todo o histórico de reprodução?</string>
     <string name="search_history">Histórico de pesquisas</string>
     <string name="pause_search_history">Pausar histórico de pesquisa</string>
     <string name="clear_search_history">Limpar histórico de pesquisa</string>
-    <string name="clear_search_history_confirm">Deseja limpar todo o histórico de pesquisa?</string>
+    <string name="clear_search_history_confirm">Queres limpar todo o histórico de pesquisa?</string>
     <string name="use_login_for_browse">Inicie a sessão para ver o conteúdo de navegação</string>
     <string name="use_login_for_browse_desc">Isto influencia o conteúdo visível, e por exemplo, mostra apenas álbuns Premium, se estiver autenticado com uma conta Premium</string>
     <string name="disable_screenshot">Desativar captura de ecrã</string>
@@ -279,7 +279,7 @@
     <string name="backup_create_failed">Não foi possível criar a cópia de segurança</string>
     <string name="restore_failed">Não foi possível restaurar a cópia de segurança</string>
     <string name="discord_integration">Integração Discord</string>
-    <string name="discord_information">A KM Music utiliza a biblioteca KizzyRPC para definir o estado da sua conta Discord. Isto envolve uma ligação ao Discord Gateway, que pode ser considerada uma violação dos termos do serviço Discord. Contudo ,não há casos conhecidos de contas suspensas por este motivo. Utilize por sua conta e risco.\n\na KM Music apenas irá extrair o seu token e tudo o resto é armazenado localmente.</string>
+    <string name="discord_information">A KM Music utiliza a biblioteca KizzyRPC para definir o estado da tua conta Discord. Isto envolve uma ligação ao Discord Gateway, que pode ser considerada uma violação dos termos do serviço Discord. Contudo ,não há casos conhecidos de contas suspensas por este motivo. Utilize por tua conta e risco.\n\na KM Music apenas irá extrair o teu token e tudo o resto é armazenado localmente.</string>
     <string name="dismiss">Ignorar</string>
     <string name="options">Opções</string>
     <string name="preview">Prever</string>
