@@ -103,7 +103,7 @@ internal fun TermsPage(
                 .padding(horizontal = side)
                 .padding(top = Onb.TopClearance + 4.dp),
         ) {
-            KmTermsBrand(entrance)
+            KmBrandBadge(entrance, width = 112.dp)
             Spacer(Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.terms_of_use_title),
@@ -163,22 +163,35 @@ internal fun TermsPage(
 
 /** KM Music brand mark revealed with the onboarding transition. */
 @Composable
-private fun KmTermsBrand(entrance: () -> Float) {
+internal fun KmBrandBadge(entrance: () -> Float = { 1f }, width: Dp = 124.dp, modifier: Modifier = Modifier) {
     val alpha = animateFloatAsState(
         targetValue = entrance().coerceIn(0f, 1f),
         animationSpec = tween(420),
-        label = "kmTermsBrand",
+        label = "kmBrandBadge",
     )
-    Text(
-        text = "KM MUSIC",
-        color = Color(0xFF22D69A),
-        fontSize = 18.sp,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 4.sp,
-        modifier = Modifier
-            .padding(bottom = 4.dp)
+    Column(
+        modifier = modifier
+            .size(width = width, height = width * 0.88f)
             .graphicsLayer { this.alpha = alpha.value },
-    )
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text(
+            text = "KM",
+            color = Color(0xFF22D69A),
+            fontSize = (width.value * 0.43f).sp,
+            fontWeight = FontWeight.Black,
+            letterSpacing = (-2).sp,
+            lineHeight = (width.value * 0.48f).sp,
+        )
+        Text(
+            text = "MUSIC",
+            color = Color.White.copy(alpha = 0.82f),
+            fontSize = (width.value * 0.095f).sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = (width.value * 0.075f).sp,
+        )
+    }
 }
 
 @Composable
