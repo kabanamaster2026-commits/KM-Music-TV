@@ -179,7 +179,7 @@ private fun TvPhoneMock(tvName: String, modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(26.dp).clip(CircleShape).background(Color(0xFF3A3A3A)), contentAlignment = Alignment.Center) {
-                    Icon(painterResource(R.drawable.ic_mochy_mark), contentDescription = null, tint = Color.White, modifier = Modifier.size(12.dp))
+                    Icon(painterResource(R.drawable.ic_km_play_mark), contentDescription = null, tint = Color(0xFFE50914), modifier = Modifier.size(12.dp))
                 }
                 Spacer(Modifier.width(10.dp))
                 Text(tvName, style = TvText.Item)
