@@ -43,7 +43,7 @@ fun WelcomeStep(isHiding: Boolean, onNext: () -> Unit) {
         ) {
             Text(
                 text = "KM MUSIC",
-                color = Color(0xFF22D69A),
+                color = Color(0xFFE50914),
                 fontSize = 58.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 2.sp,
@@ -64,7 +64,7 @@ fun WelcomeStep(isHiding: Boolean, onNext: () -> Unit) {
             Spacer(Modifier.height(44.dp))
             Text(
                 text = "Toca para continuar",
-                color = Color(0xFF22D69A),
+                color = Color(0xFFE50914),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
             )
