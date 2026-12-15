@@ -437,8 +437,6 @@ private class LaunchMarkArt {
         "M163.5 96.3493C180.167 105.972 180.167 130.028 163.5 139.651L108 171.694C91.3333 181.316 " +
             "70.5 169.288 70.5 150.043V85.9569C70.5 66.7119 91.3333 54.6838 108 64.3063L163.5 96.3493Z"
     )
-    // the face: the little chevron and the smile under it
-    private val face = path("M97 112L108.5 98L120 112M110.325 125C111.871 133.439 121.868 148.704 142.944 149.92")
     private val mask = Path().apply { addCircle(Pivot.x, Pivot.y, SplashMaskRadius, Path.Direction.CW) }
 
     // ic_splash_mark: a white shape with a dark outline and a dark face
@@ -476,13 +474,11 @@ private class LaunchMarkArt {
             canvas.clipPath(mask)
             canvas.drawPath(triangle, fill)
             canvas.drawPath(triangle, darkOutline)
-            canvas.drawPath(face, darkFace)
             canvas.restore()
         }
         if (outlineAlpha > 0.002f) {
             canvas.saveLayerAlpha(ArtBounds, (outlineAlpha * 255f).toInt())
             canvas.drawPath(triangle, lightOutline)
-            canvas.drawPath(face, lightFace)
             canvas.restore()
         }
     }
