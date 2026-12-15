@@ -547,7 +547,7 @@ private fun HomeShell() {
             verticalAlignment = Alignment.CenterVertically
         ) {
             androidx.compose.foundation.Image(
-                painter = painterResource(R.drawable.km_music_logo_transparent),
+                painter = painterResource(R.drawable.km_music_logo),
                 contentDescription = "KM Music",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
@@ -1935,7 +1935,7 @@ fun HomeScreen(
                     // the brand mark over the hero, swapped for a bold home once the hero scrolls away, and it's where the launch intro lands the splash mark
                     Box(contentAlignment = Alignment.CenterStart) {
                         androidx.compose.foundation.Image(
-                            painter = painterResource(R.drawable.km_music_logo_transparent),
+                            painter = painterResource(R.drawable.km_music_logo),
                             contentDescription = "KM Music",
                             contentScale = ContentScale.Fit,
                             modifier = Modifier
