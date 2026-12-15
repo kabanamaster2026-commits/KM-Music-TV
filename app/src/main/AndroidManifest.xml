@@ -89,6 +89,9 @@
         android:supportsRtl="false"
         android:theme="@style/Theme.mochy"
         tools:targetApi="tiramisu">
+        <property
+            android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY"
+            android:value="true" />
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false" />
