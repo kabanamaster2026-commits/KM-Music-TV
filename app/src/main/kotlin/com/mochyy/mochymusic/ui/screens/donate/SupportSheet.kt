@@ -36,12 +36,7 @@ import com.mochyy.mochymusic.ui.screens.update.openUrl
 private const val BandEndsOnCharacter = 0.53f
 
 /** shows the support sheet, donate us! pushes the donate sheet on top of it */
-fun PopupSheetState.showSupportSheet() {
-    val popup = this
-    show(fullBleed = true, topFade = false, buttonBar = { SupportButtons(popup) }) {
-        SupportSheetContent()
-    }
-}
+fun PopupSheetState.showSupportSheet() = Unit
 
 @Composable
 private fun SupportSheetContent() {
