@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- android auto -->
+    <string name="car_tab_home">Início</string>
+    <string name="car_tab_remote">Remoto</string>
+    <string name="car_tab_recent">Recentes</string>
+    <string name="car_tab_library">Biblioteca</string>
+
+    <string name="car_quick_picks">Escolhas rápidas</string>
+    <string name="car_categories">Categorias</string>
+    <string name="car_home_empty">Reproduza algumas músicas no telemóvel para que tuas escolhas apareçam aqui!</string>
+
+    <string name="car_recent_songs">Músicas</string>
+    <string name="car_recent_lists">Álbuns e listas de reprodução</string>
+    <string name="car_recent_empty">As músicas que você reproduzir aparecerão aqui.</string>
+
+    <string name="car_liked">Músicas curtidas</string>
+    <string name="car_downloaded">Baixadas</string>
+    <string name="car_playlists">Playlists</string>
+    <string name="car_albums">Álbuns</string>
+    <string name="car_artists">Artistas</string>
+    <string name="car_list_empty">Ainda não há nada aqui.</string>
+    <string name="car_couldnt_load">Não foi possível carregar. Confirma tua ligação e tenta novamente.</string>
+    <string name="car_shuffle">Aleatório</string>
+
+    <string name="car_lyrics">Letras</string>
+    <string name="car_lyrics_on_player">No reprodutor</string>
+    <string name="car_lyrics_none">Não há letras para esta música.</string>
+    <string name="car_lyrics_player_on">As letras podem aparecer no reprodutor enquanto você dirige. Ei, ainda está em fase beta!</string>
+    <string name="car_lyrics_player_off">As letras no reprodutor estão desativadas.</string>
+
+    <string name="car_pair_code">Código de pareamento</string>
+    <string name="car_pair_status">Status</string>
+    <string name="car_pair_how">Como parear</string>
+    <string name="car_pair_steps">No outro telemóvel, abra o KM Music e vá para Configurações › Integração de dispositivos › Adicionar dispositivo. Em seguida, digite este código. Os dois telemóveis precisam estar na mesma rede Wi-Fi.</string>
+    <string name="car_pair_waiting">Não ligado. Aguardando o pareamento com um telemóvel.</string>
+    <string name="car_pair_connected">Ligado a %1$s</string>
+    <plurals name="car_pair_connected_more">
+        <item quantity="one">Ligado a %1$s e a mais %2$d telemóvel</item>
+        <item quantity="other">Ligado a %1$s e a mais %2$d telemóveis</item>
+    </plurals>
+    <string name="car_pair_getting_code">Preparando um código…</string>
+</resources>
