@@ -507,7 +507,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                     Icon(
                         painter = painterResource(R.drawable.ic_launcher_mark),
                         contentDescription = "KM Music",
-                        tint = Color.White,
+                        tint = Color(0xFF22D69A),
                         modifier = Modifier.size(SettingsMarkSize),
                     )
                     Text(
