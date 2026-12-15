@@ -26,11 +26,11 @@ jobs:
       - name: Build ARM64 FOSS debug APK
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :app:assembleFossArm64Debug
+          ./gradlew --no-daemon :app:assembleArm64FossDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: KM-Music-TV-arm64-debug
-          path: app/build/outputs/apk/foss/arm64/debug/*.apk
+          path: app/build/outputs/apk/arm64Foss/debug/*.apk
           if-no-files-found: error
           retention-days: 14
