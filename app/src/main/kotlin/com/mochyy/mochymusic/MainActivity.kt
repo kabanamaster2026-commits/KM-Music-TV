@@ -720,9 +720,8 @@ class MainActivity : ComponentActivity() {
                     val plays = introRequested && !lookStartup && (tabOpenedFromShortcut ?: defaultOpenTab) == NavigationTab.HOME
                     introPlays = plays
                     if (introRequested && !plays) LaunchGate.skip()
-                    // an anime icon's splash shows the icon itself, so the intro bounces out of it; every other launch starts from the bare mark
-                    val icon = com.mochyy.mochymusic.utils.AppIcons.launchedFrom(intent)?.takeIf(com.mochyy.mochymusic.utils.AppIcons::splashShows)
-                    LaunchIntroState(plays, icon)
+                    // KM Music always uses its own clean Play mark; never animate an inherited anime/app icon.
+                    LaunchIntroState(plays)
                 }
 
                 val topLevelScreens = remember {
