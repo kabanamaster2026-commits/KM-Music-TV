@@ -1,4 +1,4 @@
-// the terms of use right after the welcome: mochy pops up in place, the terms scroll in a card, and continue wakes up once they were read and agreed to
+// KM Music terms appear after the welcome screen; the user must read and accept them before continuing.
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
@@ -74,18 +74,13 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 /** bump it when the terms change, so the version people agreed to can be told apart */
-internal const val AppTermsVersion = 1
+internal const val AppTermsVersion = 2
 
-private val TermsUpdatedOn: LocalDate = LocalDate.of(2026, 11, 27)
+private val TermsUpdatedOn: LocalDate = LocalDate.of(2026, 12, 15)
 // only the top is rounded: the card carries on off the bottom of the screen under the fade
 private val TermsShape by squarable { RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp) }
-private val MascotWidth = 124.dp
-// both mascot pictures are 480 by 459
-private const val MascotAspect = 459f / 480f
 // the card's bottom, where the tick and the button float over the words as they darken away
 private val FooterRoom = 150.dp
-// a slow start and a long soft landing, so she rises in without a bounce
-private val RiseEasing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
 
 @Composable
 internal fun TermsPage(
