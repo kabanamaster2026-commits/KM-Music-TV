@@ -6,22 +6,14 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout KM Music TV
+      - name: Checkout KM Music TV source
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Checkout upstream source
-        uses: actions/checkout@v4
-        with:
-          repository: realidkroo/Mochy-Music
-          ref: main
-          path: upstream
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -31,36 +23,6 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
-      - name: Apply KM Music branding
-        working-directory: upstream
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          manifest = Path('app/src/main/AndroidManifest.xml')
-          s = manifest.read_text()
-          s = s.replace('android:label="@string/app_name"', 'android:label="KM Music"')
-          manifest.write_text(s)
-          gradle = Path('app/build.gradle.kts')
-          s = gradle.read_text()
-          s = s.replace('applicationId = "com.mochy.mochymusic"', 'applicationId = "com.kabanamaster.kmmusic"')
-          gradle.write_text(s)
-          settings = Path('settings.gradle.kts')
-          if settings.exists():
-              settings.write_text(settings.read_text().replace('rootProject.name = "mochy"', 'rootProject.name = "KM Music"'))
-          PY
-      - name: Copy complete adapted source into KM Music TV repository
-        run: |
-          SOURCE_DIR="$(mktemp -d)"
-          cp -a upstream/. "$SOURCE_DIR/"
-          rsync -a --delete --exclude='.git' --exclude='.github/' "$SOURCE_DIR/" ./
-          rm -rf "$SOURCE_DIR"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Import KM Music Android TV source"
-            git push
-          fi
       - name: Build ARM64 FOSS debug APK
         run: |
           chmod +x gradlew
