@@ -502,8 +502,8 @@ fun AllTimeHitsCard(
 }
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
-private val HomeMarkWidth = 31.dp
-private val HomeMarkHeight = 34.dp
+private val HomeMarkWidth = 26.dp
+private val HomeMarkHeight = 29.dp
 private val HomeTopBarRise = 16.dp
 
 // home before the player service is up, the top bar, hero and bones in exactly the same places so the swap to the real thing can't be seen
