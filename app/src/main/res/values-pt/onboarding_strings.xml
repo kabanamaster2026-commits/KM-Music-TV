@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onb_welcome_title">Bem-vindo à\nKM Music!</string>
+    <string name="onb_import_backup_desc">se tiver um ficheiro de cópia de segurança compatível</string>
+    <string name="onb_restart_once">A KM Music vai reiniciar uma vez para concluir a configuração. Até já!</string>
+    <string name="onb_restore_progress">%1$d%% · mantenha a KM Music aberta; a aplicação reinicia automaticamente quando terminar</string>
+    <string name="onb_sync_subtitle">O YouTube Music pode sincronizar com a KM Music: listas de reprodução, gostos e histórico nos dois sentidos.</string>
+    <string name="onb_sync_launch_desc">Gostos, biblioteca e listas de reprodução selecionadas sempre que abrir a KM Music</string>
+    <string name="onb_sync_bring_history_desc">As reproduções dos seus outros dispositivos passam a fazer parte do histórico da KM Music</string>
+    <string name="onb_never_store">A sua biblioteca e as suas definições são geridas localmente pela KM Music.</string>
+    <string name="onb_welcome_to_mochy">bem-vindo à KM Music!</string>
+    <string name="onb_new_title">Sou novo na KM Music</string>
+    <string name="onb_old_title">Já utilizei a KM Music</string>
+    <string name="onb_import_local_desc">Um ficheiro de exportação ou cópia de segurança compatível (.zip), ou uma lista de reprodução .csv</string>
+    <string name="onb_not_a_backup">Este ficheiro não é uma cópia de segurança compatível nem uma lista de reprodução .csv.</string>
+    <string name="onb_import_csv_desc">Um ficheiro de lista de reprodução do TuneMyMusic ou Exportify</string>
+    <string name="onb_pack_body">Se pretender ouvir música por streaming, um pacote de módulos pode disponibilizar o serviço de streaming, a pesquisa e outras funcionalidades. Na etapa seguinte, apresentamos apenas os pacotes essenciais para ouvir música online. Pode ignorar esta etapa e instalar um pacote mais tarde na loja de módulos. Até instalar um pacote essencial, a KM Music funciona como um leitor local e offline.</string>
+    <string name="onb_pack_note">Os pacotes de módulos são fornecidos por terceiros. Os pedidos de remoção devem ser dirigidos aos respetivos responsáveis. A KM Music disponibiliza apenas o ambiente para a sua execução.</string>
+    <string name="essentials_preinstalled_note">Incluído na KM Music. Pode desativá-lo a qualquer momento em Definições → Módulos.</string>
+    <string name="essentials_install_not_signed">Este pacote não está assinado para esta versão da KM Music.</string>
+    <string name="tutorial_subtitle">O essencial para utilizar a KM Music</string>
+    <string name="tutorial_sheet_done">Todos os painéis que deslizam para cima na KM Music podem ser fechados da mesma forma.</string>
+    <string name="tutorial_artist">KM Music</string>
+</resources>
