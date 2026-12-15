@@ -208,13 +208,11 @@ internal fun TvShell(
                         }
                         TvChromeLayer(
                             player = player,
-                            profile = profile,
                             railFocus = railFocus,
                             onRailFocus = { railHasFocus = it },
                             selected = tabOf(currentRoute),
                             onOpenPlayer = openPlayer,
                             onPillPlaced = { if (sheet.isDismissed) pillBounds = it },
-                            onSwitchProfile = onSwitchProfile,
                             onTab = { tab ->
                                 val sameTab = tabOf(currentRoute) == tab
                                 navController.navigate(tab.route) {
@@ -256,13 +254,11 @@ internal fun TvShell(
 @Composable
 private fun TvChromeLayer(
     player: PlayerConnection?,
-    profile: TvProfile,
     railFocus: FocusRequester,
     onRailFocus: (Boolean) -> Unit,
     selected: TvTab?,
     onOpenPlayer: () -> Unit,
     onPillPlaced: (Rect) -> Unit,
-    onSwitchProfile: () -> Unit,
     onTab: (TvTab) -> Unit,
 ) {
     Box(Modifier.fillMaxSize()) {
@@ -289,9 +285,6 @@ private fun TvChromeLayer(
                 onPlaced = onPillPlaced,
             )
         }
-        TvAvatar(profile.avatarPath, onSwitchProfile, Modifier.align(Alignment.TopEnd).padding(end = TvSpace.Start, top = TvSpace.ChromeTop + 3.dp))
-        // "connected to" and "synced with" the phone, under the avatar for a few seconds
-        TvLinkToast(Modifier.align(Alignment.TopEnd).padding(end = TvSpace.Start, top = TvSpace.ChromeTop + 40.dp))
         TvRail(
             selected,
             onTab,
