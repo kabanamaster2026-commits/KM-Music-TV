@@ -166,10 +166,6 @@ import com.mochyy.mochymusic.constants.SlimNavBarHeight
 import com.mochyy.mochymusic.constants.SlimNavBarKey
 import com.mochyy.mochymusic.constants.StopMusicOnTaskClearKey
 
-import com.mochyy.mochymusic.core.updater.getAutoUpdateCheckSetting
-import com.mochyy.mochymusic.core.updater.isNewerVersion
-import com.mochyy.mochymusic.core.updater.saveUpdateAvailableState
-import com.mochyy.mochymusic.core.updater.getUpdateNotificationsSetting
 import android.util.Log
 import androidx.compose.ui.platform.LocalContext
 import com.mochyy.mochymusic.ui.component.GlassState
@@ -228,7 +224,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import com.mochyy.mochymusic.ui.screens.setup.SetupWizardContainer
 import kotlinx.coroutines.Dispatchers
 import androidx.datastore.preferences.core.edit
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -531,23 +526,7 @@ class MainActivity : ComponentActivity() {
         val enableHighRefreshRate by rememberPreference(EnableHighRefreshRateKey, defaultValue = true)
         val context = LocalContext.current
 
-        LaunchedEffect(Unit) {
-            if (getAutoUpdateCheckSetting(context)) {
-
-                delay(2000L)
-                // same cached lookup the version sheet and home prompt use, this app's own releases, launch time only and nothing about updates runs in the background
-                val channel = com.mochyy.mochymusic.core.updater.updateChannel(context)
-                val release = com.mochyy.mochymusic.core.updater.getLatestRelease(channel).getOrNull()
-                val isAvailable = release != null &&
-                    com.mochyy.mochymusic.core.updater.isNewerThanInstalled(release.version)
-                saveUpdateAvailableState(context, isAvailable)
-
-                if (release != null && isAvailable && getUpdateNotificationsSetting(context)) {
-                    // At most three reminders per release (now, +2 weeks, +3 months).
-                    com.mochyy.mochymusic.ui.screens.update.maybeNotifyUpdate(context, release)
-                }
-            }
-        }
+        // KM Music is a fixed personal build: automatic release checks and update notifications are disabled.
 
         // keep screen on from the player's menu or a chevron button, the window flag only holds whlie the app is in front which is the point
         val keepScreenOn by rememberPreference(com.mochyy.mochymusic.constants.KeepScreenOn, defaultValue = false)
