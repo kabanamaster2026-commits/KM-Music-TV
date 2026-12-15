@@ -878,7 +878,7 @@ fun ProfileScreen(navController: NavController) {
 
                         Spacer(Modifier.height(26.dp))
                         Text(
-                            text = "KM Music by Neves",
+                            text = "O Neves só faz coisas boas. Esta é só mais uma prova. 😎",
                             style = TextStyle(
                                 fontFamily = InterFontFamily,
                                 fontWeight = FontWeight.SemiBold,
