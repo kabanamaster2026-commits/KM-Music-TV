@@ -41,7 +41,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.painterResource
@@ -49,7 +48,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil3.compose.AsyncImage
 import coil3.compose.rememberAsyncImagePainter
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.extensions.togglePlayPause
@@ -64,25 +62,6 @@ internal fun TvLogo(modifier: Modifier = Modifier) {
         style = TvText.PageTitle.copy(fontSize = 17.sp, color = TvColors.Ring),
         modifier = modifier,
     )
-}
-
-// the profile's picture at the top right; picking it goes back to who's listening
-@Composable
-internal fun TvAvatar(path: String?, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Box(
-        modifier
-            .size(24.dp)
-            .tvClickable(shape = CircleShape, focusedScale = 1.15f, onClick = onClick)
-            .clip(CircleShape)
-            .background(TvColors.CardRaised),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (path != null) {
-            AsyncImage(model = "file://$path", contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(24.dp))
-        } else {
-            Icon(painterResource(R.drawable.person), contentDescription = null, tint = TvColors.Muted, modifier = Modifier.size(14.dp))
-        }
-    }
 }
 
 // the now playing pill: gone while nothing plays, just the cover, title and play state at rest, every control once the remote is on it
@@ -171,7 +150,6 @@ internal enum class TvTab(val route: String, val icon: Any, val label: Int) {
     Home(TvRoutes.Home, R.drawable.home_outlined, R.string.home),
     Search(TvRoutes.Search, R.raw.search, R.string.search),
     Library(TvRoutes.Library, R.raw.lib, R.string.your_library),
-    About(TvRoutes.About, R.drawable.info, R.string.about),
 }
 
 @Composable
@@ -227,6 +205,5 @@ internal fun tabOf(route: String?): TvTab? = when {
     route.startsWith(TvRoutes.Search) || route.startsWith(TvRoutes.Browse) -> TvTab.Search
     route.startsWith(TvRoutes.Library) || route.startsWith(TvRoutes.Songs) || route.startsWith(TvRoutes.Grid) ||
         route.startsWith("local_playlist") || route.startsWith("online_playlist") -> TvTab.Library
-    route.startsWith(TvRoutes.About) -> TvTab.About
     else -> null
 }
