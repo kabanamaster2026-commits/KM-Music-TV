@@ -7,6 +7,6 @@
         android:name="android.permission.REQUEST_INSTALL_PACKAGES"
         tools:node="replace" />
 
-    <application tools:replace="android:label" />
+    <application android:label="KM Music" tools:replace="android:label" />
 
 </manifest>
