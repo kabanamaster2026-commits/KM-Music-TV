@@ -188,7 +188,7 @@ private fun TvRoot(
         val profiles = TvProfiles.profiles.value
         val active = TvProfiles.active()
         stage = when {
-            profiles.isEmpty() -> TvStage.Pair(firstRun = true)
+            profiles.isEmpty() -> TvStage.Welcome
             skipPicker && active != null -> TvStage.Main(active).also { onProfileOpen(active) }
             else -> TvStage.Picker
         }

@@ -79,7 +79,25 @@ private val MascotGlow = Color(0xFF8FD0FF)
 // the first thing every start shows: a quick "hii!" that pops up while the library opens behind it
 @Composable
 internal fun TvHello(onDone: () -> Unit) {
-    LaunchedEffect(Unit) { onDone() }
+    val alpha = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        alpha.animateTo(1f, tween(380, easing = TvEase))
+        delay(520)
+        alpha.animateTo(0f, tween(260))
+        onDone()
+    }
+    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
+        Text(
+            stringResource(R.string.tv_hii),
+            style = TvText.Hero.copy(fontSize = 52.sp),
+            modifier = Modifier.graphicsLayer {
+                this.alpha = alpha.value
+                val scale = 0.86f + 0.14f * alpha.value
+                scaleX = scale
+                scaleY = scale
+            },
+        )
+    }
 }
 
 // the welcome from the concept: the mark and the greeting on the left, the mascot holding up her phone on the right
