@@ -135,7 +135,7 @@
         <!-- a turn of the phone only lays compose out again, so the open player, its video and any sheet carry on instead of starting over -->
         <activity
             android:name=".MainActivity"
-            android:screenOrientation="fullSensor"
+            android:screenOrientation="landscape"
             android:exported="true"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
