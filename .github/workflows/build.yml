@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Checkout KM Music TV
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
       - name: Checkout upstream source
         uses: actions/checkout@v4
         with:
@@ -22,32 +24,43 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
-      - name: Apply initial KM Music branding
+      - name: Apply KM Music branding
         working-directory: upstream
         run: |
           python3 - <<'PY'
           from pathlib import Path
           manifest = Path('app/src/main/AndroidManifest.xml')
-          if manifest.exists():
-              s = manifest.read_text()
-              s = s.replace('android:label="@string/app_name"', 'android:label="KM Music"')
-              manifest.write_text(s)
+          s = manifest.read_text()
+          s = s.replace('android:label="@string/app_name"', 'android:label="KM Music"')
+          manifest.write_text(s)
           gradle = Path('app/build.gradle.kts')
-          if gradle.exists():
-              s = gradle.read_text()
-              s = s.replace('applicationId = "com.mochy.mochymusic"', 'applicationId = "com.kabanamaster.kmmusic"')
-              gradle.write_text(s)
+          s = gradle.read_text()
+          s = s.replace('applicationId = "com.mochy.mochymusic"', 'applicationId = "com.kabanamaster.kmmusic"')
+          gradle.write_text(s)
+          settings = Path('settings.gradle.kts')
+          if settings.exists():
+              settings.write_text(settings.read_text().replace('rootProject.name = "mochy"', 'rootProject.name = "KM Music"'))
           PY
       - name: Build ARM64 FOSS debug APK
         working-directory: upstream
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleFossArm64Debug
+      - name: Copy complete adapted source into KM Music TV repository
+        run: |
+          rsync -a --delete --exclude='.git' --exclude='.github/' upstream/ ./
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Import KM Music Android TV source"
+            git push
+          fi
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
