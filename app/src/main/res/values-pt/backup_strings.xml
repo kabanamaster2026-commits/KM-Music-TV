@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- integrations: the backup row and its page -->
+    <string name="integration_backup_name">Backup</string>
+    <string name="integration_backup_desc">Mantenha tua biblioteca e estatísticas seguras na tua própria nuvem</string>
+    <string name="backup_page_subtitle">Suas listas de reprodução, curtidas, estatísticas de audição, retrospectiva, perfil e configurações na tua própria nuvem. As músicas ficam de fora para manter os backups pequenos.</string>
+    <!-- where backups go -->
+    <string name="backup_group_where">Fazer backup em</string>
+    <string name="backup_not_set_up">Não configurado nesta versão</string>
+    <string name="backup_signed_in_as">Ligado como %1$s</string>
+    <string name="backup_webdav_connected">Fazendo backup em %1$s</string>
+    <string name="backup_waiting_browser">Conclua o login no navegador</string>
+    <string name="backup_finishing_sign_in">Entrando…</string>
+    <string name="backup_no_browser">Este telemóvel não tem um navegador para fazer login.</string>
+    <string name="backup_dropbox_notice">O backup pelo Dropbox ainda está em testes. Apenas as primeiras 500 pessoas podem se ligar, e o Dropbox pode interromper novos logins antes disso, até aprovar o KM Music. Se o Dropbox não permitir teu acesso, o WebDAV não tem limite.</string>
+    <string name="backup_disconnect">Desconectar</string>
+    <string name="backup_connected_toast">Ligado. Seus backups serão enviados para %1$s.</string>
+    <!-- backing up and restoring -->
+    <string name="backup_group_backups">Backups</string>
+    <string name="backup_now">Fazer backup agora</string>
+    <string name="backup_last">Último backup %1$s · %2$s</string>
+    <string name="backup_never">Nenhum backup ainda</string>
+    <string name="backup_connect_first">Conecte primeiro um serviço de nuvem acima</string>
+    <string name="backup_packing">Preparando… %1$d%%</string>
+    <string name="backup_uploading">Enviando… %1$d%%</string>
+    <string name="backup_downloading">Baixando… %1$d%%</string>
+    <string name="backup_unpacking">Extraindo… %1$d%%</string>
+    <string name="backup_restored">Restaurado. O KM Music está reiniciando…</string>
+    <string name="backup_done_toast">Backup enviado para %1$s</string>
+    <string name="backup_last_failed">O último backup automático não foi concluído. %1$s</string>
+    <string name="backup_restore_title">Restaurar um backup</string>
+    <!-- the schedule -->
+    <string name="backup_auto_title">Fazer backup automaticamente</string>
+    <string name="backup_auto_desc">Executado em segundo plano sempre que houver ligação, sem repetir quando nada tiver mudado</string>
+    <string name="backup_every">Frequência</string>
+    <string name="backup_keep">Manter na nuvem</string>
+    <string name="backup_keep_note">Após cada backup, os mais antigos deste telemóvel são excluídos para manter apenas essa quantidade. Os backups de outros telemóveis não são alterados.</string>
+    <plurals name="backup_every_minutes">
+        <item quantity="one">A cada minuto</item>
+        <item quantity="other">A cada %d minutos</item>
+    </plurals>
+    <plurals name="backup_every_hours">
+        <item quantity="one">A cada hora</item>
+        <item quantity="other">A cada %d horas</item>
+    </plurals>
+    <plurals name="backup_every_days">
+        <item quantity="one">A cada dia</item>
+        <item quantity="other">A cada %d dias</item>
+    </plurals>
+    <plurals name="backup_every_weeks">
+        <item quantity="one">A cada semana</item>
+        <item quantity="other">A cada %d semanas</item>
+    </plurals>
+    <plurals name="backup_keep_count">
+        <item quantity="one">%d backup</item>
+        <item quantity="other">%d backups</item>
+    </plurals>
+    <!-- the restore sheet -->
+    <string name="backup_restore_body">Escolha um backup. Tua biblioteca, estatísticas e configurações serão substituídas pelas dele, e o KM Music será reiniciado. As músicas transferidas permanecerão como estão.</string>
+    <string name="backup_restore_loading">Procurando na tua nuvem…</string>
+    <string name="backup_restore_empty">Ainda não há backups.</string>
+    <string name="backup_restore_item">%1$s · %2$s</string>
+    <string name="backup_restore_this">Restaurar e reiniciar</string>
+    <string name="backup_try_again">Tentar novamente</string>
+    <!-- the webdav sheet -->
+    <string name="webdav_title">Ligar a um servidor WebDAV</string>
+    <string name="webdav_body">Os backups serão salvos em uma pasta KM Music Backups neste endereço. Tua senha permanece neste telemóvel e nunca é incluída em um backup.</string>
+    <string name="webdav_address">Endereço do servidor</string>
+    <string name="webdav_address_hint">https://cloud.example.com/remote.php/dav/files/you/</string>
+    <string name="webdav_username_hint">Teu nome de utilizador</string>
+    <string name="webdav_password_hint">Tua senha ou uma senha de aplicativo</string>
+    <string name="webdav_connect">Ligar</string>
+    <string name="webdav_connecting">Verificando…</string>
+    <!-- what went wrong -->
+    <string name="cloud_problem_offline">Não foi possível aceder a nuvem. Confirma tua ligação e tenta novamente.</string>
+    <string name="cloud_problem_signed_out">O KM Music não está mais ligado a esse serviço. Entre novamente para continuar fazendo backups.</string>
+    <string name="cloud_problem_wrong_login">O servidor rejeitou esse nome de utilizador ou senha.</string>
+    <string name="cloud_problem_bad_address">Esse endereço não parece ser de um servidor.</string>
+    <string name="cloud_problem_not_found">Não foi possível encontrar essa pasta no servidor. Confira o endereço.</string>
+    <string name="cloud_problem_not_webdav">Esse endereço não respondeu como um servidor WebDAV. Confira e tenta novamente.</string>
+    <string name="cloud_problem_full">Tua nuvem está cheia. Libere espaço e tenta novamente.</string>
+    <string name="cloud_problem_no_room">Não foi possível preparar o backup. Confira se há espaço livre neste telemóvel e tenta novamente.</string>
+    <string name="cloud_problem_busy">A nuvem está ocupada no momento. Tenta novamente daqui a pouco.</string>
+    <string name="cloud_problem_denied">Você recusou o login na página de autenticação, então nada foi ligado.</string>
+    <string name="cloud_problem_expired">Esse link de login expirou. Tenta entrar novamente.</string>
+</resources>
