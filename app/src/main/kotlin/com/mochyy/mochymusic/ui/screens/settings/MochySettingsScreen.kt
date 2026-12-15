@@ -1,4 +1,4 @@
-// MochySettingsScreen.kt
+// KM Music settings screen
 
 package com.mochyy.mochymusic.ui.screens.settings
 
@@ -77,7 +77,7 @@ import com.mochyy.mochymusic.utils.rememberPreference
 internal val BubbleColor = Color(0xFF1C1C1E)
 private val SelectedBubbleColor = Color(0xFF3A3A3E)
 
-// the header holds the mochy mark with the big "Settings" under it, taller than search's title-only header
+// the header holds the KM Music mark with the Settings title
 private val SettingsTitleBlockHeight = 88.dp
 private val SettingsMarkSize = 32.dp
 internal val IconBgColor = Color(0xFF333338)
@@ -495,7 +495,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
             }
         }
 
-        // top bar, the mochy mark and settings title slide away on scroll with a progressive glass blur behind the gradient like library and search while the search field glides up to sit beside the profile avatar
+        // top bar, the KM Music mark and settings title slide away on scroll with a progressive glass blur behind the gradient like library and search while the search field glides up to sit beside the profile avatar
         SearchGlassTopBar(
             glassState = glassState,
             progressProvider = { collapseProgress.value },
@@ -505,8 +505,8 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
             titleContent = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_mochy_mark),
-                        contentDescription = "Mochy",
+                        painter = painterResource(R.drawable.ic_launcher_mark),
+                        contentDescription = "KM Music",
                         tint = Color.White,
                         modifier = Modifier.size(SettingsMarkSize),
                     )
