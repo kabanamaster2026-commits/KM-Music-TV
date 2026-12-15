@@ -3,12 +3,12 @@
     <string name="app_language_search">Pesquisar idiomas</string>
     <string name="app_language_follow_device">Igual ao idioma do telemóvel</string>
     <string name="app_language_incomplete">Alguns textos ainda podem estar em inglês</string>
-    <string name="app_language_update_failed">Não foi possível alterar o idioma do aplicativo. Tenta novamente.</string>
-    <string name="general_app_settings">Configurações gerais do aplicativo</string>
-    <string name="settings_updates_notice">Desativar avisos de atualização do aplicativo</string>
-    <string name="settings_offline_mode">Modo off-line</string>
+    <string name="app_language_update_failed">Não foi possível alterar o idioma do aplicação. Tenta novamente.</string>
+    <string name="general_app_settings">Definições gerais do aplicação</string>
+    <string name="settings_updates_notice">Desativar avisos de atualização do aplicação</string>
+    <string name="settings_offline_mode">Modo offline</string>
     <string name="settings_data_saver">Economia de dados</string>
-    <string name="settings_data_saver_mobile">Somente com dados móveis</string>
+    <string name="settings_data_saver_mobile">Apenas com dados móveis</string>
     <string name="settings_local_auto_metadata">Metadados automáticos de músicas locais</string>
     <string name="settings_disable_video_autoplay">Desativar reprodução automática de vídeos do YouTube</string>
     <string name="settings_youtube_translations">Traduções do YouTube</string>
@@ -24,8 +24,8 @@
     <string name="settings_modules_category">Módulos</string>
     <string name="settings_recommended_item">Recomendado para você</string>
     <string name="settings_nothing_matches">Nada corresponde a “%1$s”.</string>
-    <string name="settings_pane_hint">Selecione uma configuração à esquerda para abri-la aqui.</string>
-    <string name="settings_search_placeholder">Pesquisar configurações</string>
+    <string name="settings_pane_hint">Seleciona uma configuração à esquerda para abri-la aqui.</string>
+    <string name="settings_search_placeholder">Pesquisar definições</string>
     <string name="settings_clear_search">Limpar pesquisa</string>
     <string name="library_local_search">Pesquisar tuas músicas locais</string>
     <string name="library_cached_search">Pesquisar músicas em cache</string>
@@ -45,5 +45,5 @@
     <string name="library_albums_search">Encontrar um álbum listado aqui</string>
     <string name="library_imported_albums_subtitle">Álbuns com músicas que você importou de %1$s.</string>
     <string name="search_top_result">Melhor resultado</string>
-    <string name="search_offline_no_matches">Modo off-line: nada na tua biblioteca corresponde à pesquisa</string>
+    <string name="search_offline_no_matches">Modo offline: nada na tua biblioteca corresponde à pesquisa</string>
 </resources>
