@@ -1113,7 +1113,7 @@ class MusicService :
             val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
                 .setContentTitle(getString(R.string.music_player))
                 .setContentText("")
-                .setSmallIcon(R.drawable.mochy_notification)
+                .setSmallIcon(R.drawable.ic_km_play_mark)
                 .setContentIntent(pending)
                 .setOngoing(true)
                 .build()
@@ -1131,7 +1131,7 @@ class MusicService :
                 R.string.music_player
             )
                 .apply {
-                    setSmallIcon(R.drawable.mochy_notification)
+                    setSmallIcon(R.drawable.ic_km_play_mark)
                 },
         )
         audioOutputs.onRouteChanged = ::applyOutputRoute
@@ -4571,7 +4571,7 @@ class MusicService :
                 )
             }
             val notification = NotificationCompat.Builder(this, ERROR_CHANNEL_ID)
-                .setSmallIcon(R.drawable.mochy_notification)
+                .setSmallIcon(R.drawable.ic_km_play_mark)
                 .setContentTitle(title)
                 .setContentText(message)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(message))
