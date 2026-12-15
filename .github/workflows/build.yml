@@ -2,6 +2,8 @@ name: Build KM Music TV
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: write
