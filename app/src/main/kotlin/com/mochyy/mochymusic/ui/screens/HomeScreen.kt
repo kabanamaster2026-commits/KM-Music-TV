@@ -546,10 +546,10 @@ private fun HomeShell() {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_km_play_mark),
+            androidx.compose.foundation.Image(
+                painter = painterResource(R.drawable.km_music_logo),
                 contentDescription = "KM Music",
-                tint = Color(0xFFE50914),
+                contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .launchMarkTarget()
                     .size(HomeMarkWidth, HomeMarkHeight)
@@ -1934,10 +1934,10 @@ fun HomeScreen(
 
                     // the brand mark over the hero, swapped for a bold home once the hero scrolls away, and it's where the launch intro lands the splash mark
                     Box(contentAlignment = Alignment.CenterStart) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_km_play_mark),
+                        androidx.compose.foundation.Image(
+                            painter = painterResource(R.drawable.km_music_logo),
                             contentDescription = "KM Music",
-                            tint = Color(0xFFFF1744),
+                            contentScale = ContentScale.Fit,
                             modifier = Modifier
                                 .launchMarkTarget()
                                 .size(HomeMarkWidth, HomeMarkHeight)
