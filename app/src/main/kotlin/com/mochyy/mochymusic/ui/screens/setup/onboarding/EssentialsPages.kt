@@ -1,4 +1,4 @@
-// what a modulepack is and why someone would want one, then the pack that comes with mochy and the essential packs from mochy's signed list, only one of them
+// explains optional streaming modules and lets the user choose an essential pack
 
 package com.mochyy.mochymusic.ui.screens.setup.onboarding
 
@@ -54,8 +54,8 @@ import java.io.File
 @Composable
 internal fun ModulePackPage(onContinue: () -> Unit, onSkip: () -> Unit) {
     OnboardingPage(
-        // nudged left to trim the drawing's transparent margin so her hair sits flush above the title, like the concept
-        badge = { PoppingMascot(R.drawable.mochy_box, width = 128.dp, modifier = Modifier.offset(x = (-14).dp)) },
+        // KM Music brand badge
+        badge = { KmBrandBadge(width = 128.dp, modifier = Modifier.offset(x = (-14).dp)) },
         title = stringResource(R.string.onb_pack_title),
         contentTop = Onb.TopClearance + 6.dp,
         footer = {
@@ -83,7 +83,7 @@ internal fun ModulePackPage(onContinue: () -> Unit, onSkip: () -> Unit) {
     }
 }
 
-/** [list] null while it loads; [preinstalled] is the pack that came with mochy; [installing] and [installed] are pack ids */
+/** [list] null while it loads; [preinstalled] is the pack already included; [installing] and [installed] are pack ids */
 @Composable
 internal fun EssentialsPage(
     list: EssentialList?,
@@ -210,7 +210,7 @@ private fun PackRow(pack: EssentialPack, busy: Boolean, done: Boolean, dimmed: B
     }
 }
 
-// the pack that comes with mochy: already in, so it only says so and where to turn it off
+// the pack already included with KM Music
 @Composable
 private fun PreinstalledRow(pack: InstalledPackInfo) {
     val icon = remember(pack.iconPath) { pack.iconPath?.let(::File) }
