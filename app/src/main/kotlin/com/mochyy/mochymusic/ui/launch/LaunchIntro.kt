@@ -433,54 +433,27 @@ private fun Density.placementAt(state: LaunchIntroState, size: IntSize): MarkPla
 
 /** the two marks, in the splash drawable's units, ready to draw at any scale */
 private class LaunchMarkArt {
-    private val triangle = path(
-        "M163.5 96.3493C180.167 105.972 180.167 130.028 163.5 139.651L108 171.694C91.3333 181.316 " +
-            "70.5 169.288 70.5 150.043V85.9569C70.5 66.7119 91.3333 54.6838 108 64.3063L163.5 96.3493Z"
+    // The opening animation uses the same clean white KM artwork as the app header.
+    private val k = path(
+        "M18 28h11v19l17-19h14L40 51l21 29H47L31 59l-2 2v19H18z"
     )
-    private val mask = Path().apply { addCircle(Pivot.x, Pivot.y, SplashMaskRadius, Path.Direction.CW) }
-
-    // ic_splash_mark: a white shape with a dark outline and a dark face
-    private val fill = paint(0xFFFF1744.toInt()) { style = Paint.Style.FILL }
-    private val darkOutline = paint(0xFF5A0010.toInt()) {
-        style = Paint.Style.STROKE
-        strokeWidth = 19f
-        strokeJoin = Paint.Join.ROUND
-    }
-    private val darkFace = paint(0xFF212121.toInt()) {
-        style = Paint.Style.STROKE
-        strokeWidth = 11f
-        strokeCap = Paint.Cap.ROUND
-        strokeJoin = Paint.Join.ROUND
-    }
-
-    // ic_mochy_mark: the same outline and face, white, nothing filled
-    private val lightOutline = paint(android.graphics.Color.WHITE) {
-        style = Paint.Style.STROKE
-        strokeWidth = 19f
-        strokeJoin = Paint.Join.ROUND
-    }
-    private val lightFace = paint(android.graphics.Color.WHITE) {
-        style = Paint.Style.STROKE
-        strokeWidth = 11f
-        strokeCap = Paint.Cap.ROUND
-        strokeJoin = Paint.Join.ROUND
-    }
+    private val m = path(
+        "M53 28h12l11 20 11-20h12v52H88V49L76 70 64 49v31H53z"
+    )
+    private val white = paint(android.graphics.Color.WHITE) { style = Paint.Style.FILL }
 
     fun draw(canvas: android.graphics.Canvas, filledAlpha: Float, outlineAlpha: Float, filledScale: Float = 1f) {
-        // each mark is faded as a whole, so its overlapping strokes never show through each other
-        if (filledAlpha > 0.002f) {
-            canvas.saveLayerAlpha(LayerBounds, (filledAlpha * 255f).toInt())
-            canvas.scale(filledScale, filledScale, Pivot.x, Pivot.y)
-            canvas.clipPath(mask)
-            canvas.drawPath(triangle, fill)
-            canvas.drawPath(triangle, darkOutline)
-            canvas.restore()
-        }
-        if (outlineAlpha > 0.002f) {
-            canvas.saveLayerAlpha(ArtBounds, (outlineAlpha * 255f).toInt())
-            canvas.drawPath(triangle, lightOutline)
-            canvas.restore()
-        }
+        val alpha = maxOf(filledAlpha, outlineAlpha)
+        if (alpha <= 0.002f) return
+        canvas.saveLayerAlpha(ArtBounds, (alpha * 255f).toInt())
+        canvas.save()
+        canvas.translate(MarkOffset.x, MarkOffset.y)
+        // Keep generous clear space around KM so it stays legible in both orientations.
+        canvas.scale(0.72f * filledScale, 0.72f * filledScale, 54f, 54f)
+        canvas.drawPath(k, white)
+        canvas.drawPath(m, white)
+        canvas.restore()
+        canvas.restore()
     }
 
     private fun path(data: String): Path = PathParser.createPathFromPathData(data)
