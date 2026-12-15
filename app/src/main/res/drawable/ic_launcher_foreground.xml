@@ -2,13 +2,12 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="229"
-    android:viewportHeight="229">
+    android:viewportWidth="108"
+    android:viewportHeight="108">
     <path
-        android:pathData="M43,177 L43,52 M43,114 L108,52 M43,114 L108,177 M108,177 L108,52 L151,114 L194,52 L194,177"
-        android:fillColor="#00000000"
-        android:strokeColor="#22D69A"
-        android:strokeWidth="16"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:fillColor="#E50914"
+        android:pathData="M54,8 A46,46 0,1 0,54 100 A46,46 0,1 0,54 8" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M43,31 Q41,29 41,34 L41,74 Q41,79 46,76 L77,57 Q81,54 77,51 Z" />
 </vector>
