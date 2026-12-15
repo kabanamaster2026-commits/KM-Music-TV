@@ -56,15 +56,7 @@ const val BuyMeACoffeeUrl = "https://buymeacoffee.com/realkeichii"
 private val TitleOverlap = 18.dp
 
 /** shows the donate sheet, on top of the support sheet when that's what opened it */
-fun PopupSheetState.showDonateSheet() {
-    val popup = this
-    show(
-        fullBleed = true,
-        buttonBar = { DonatePillButton(text = stringResource(R.string.donate_dismiss_button), onClick = popup::dismiss, quiet = true) },
-    ) {
-        DonateSheetContent()
-    }
-}
+fun PopupSheetState.showDonateSheet() = Unit
 
 @Composable
 private fun DonateSheetContent() {
