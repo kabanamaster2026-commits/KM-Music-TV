@@ -33,7 +33,7 @@ extensions.configure<ApplicationExtension> {
         // a new id since 10.0.0's own key, so it installs next to the old debug-key mochy and people can still back that one up
         applicationId = "com.kabanamaster.kmmusic"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 83
         versionName = "10.3.0 build#1323"
 
