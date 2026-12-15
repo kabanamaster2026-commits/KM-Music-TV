@@ -39,7 +39,6 @@ import com.mochyy.mochymusic.viewmodels.LibraryShelfKind
 import com.mochyy.mochymusic.viewmodels.LocalFolders
 import com.mochyy.mochymusic.viewmodels.StorageViewModel
 import com.mochyy.mochymusic.ui.screens.settings.storage.showExportDownloadsSheet
-import com.mochyy.mochymusic.constants.ProfilePicUriKey
 import com.mochyy.mochymusic.db.entities.Song
 import com.mochyy.mochymusic.extensions.toMediaItem
 import com.mochyy.mochymusic.models.TransferBatch
@@ -51,13 +50,10 @@ import com.mochyy.mochymusic.ui.component.RewrapPillBanner
 import com.mochyy.mochymusic.ui.component.navigateToTab
 import com.mochyy.mochymusic.ui.component.rememberRewrapHero
 import com.mochyy.mochymusic.ui.menu.SongMenu
-import com.mochyy.mochymusic.ui.screens.profiles.rememberProfilePopupAnchor
 import com.mochyy.mochymusic.ui.screens.recap.showRewarpStory
-import com.mochyy.mochymusic.ui.screens.search.SearchAvatar
 import com.mochyy.mochymusic.ui.screens.search.SearchHorizontalPadding
 import com.mochyy.mochymusic.ui.screens.search.rememberCollapseProgress
 import com.mochyy.mochymusic.ui.screens.settings.importsync.ImportProgressRoute
-import com.mochyy.mochymusic.utils.rememberPreference
 import com.mochyy.mochymusic.viewmodels.HistoryViewModel
 import com.mochyy.mochymusic.viewmodels.LibraryHomeViewModel
 import com.mochyy.mochymusic.viewmodels.LocalGenresViewModel
@@ -128,7 +124,6 @@ fun LibraryHomeScreen(
     // move to local reuses the storage page's export, only looked up while the offline tab is open
     val storageViewModel = if (tab == LibraryTab.Offline) hiltViewModel<StorageViewModel>() else null
 
-    val profilePicStr by rememberPreference(ProfilePicUriKey, defaultValue = "")
     val (hideImportBanner, onHideImportBannerChange) = rememberPreference(HideLibraryImportBannerKey, defaultValue = false)
     val rewrapCard = rememberRewrapHero()
 
@@ -195,19 +190,6 @@ fun LibraryHomeScreen(
             glassState = glassState,
             collapseProvider = { collapse.value },
             pureBlack = pureBlack,
-            trailing = {
-                val (anchorMod, openPopup) = rememberProfilePopupAnchor(
-                    anchorId = "library",
-                    navController = navController,
-                    popupSheets = menuState,
-                    showEditHome = false,
-                )
-                SearchAvatar(
-                    imageUrl = profilePicStr.ifBlank { null },
-                    onClick = openPopup,
-                    modifier = anchorMod,
-                )
-            },
             bottomInset = bottomInset,
         ) {
             item(key = "tabs") {
