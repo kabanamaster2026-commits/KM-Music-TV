@@ -973,7 +973,7 @@ fun ProfileScreen(navController: NavController) {
                     if (showTopBarGreeting) {
                         Spacer(Modifier.width(9.dp))
                         Text(
-                            text = stringResource(R.string.profile_greeting_format, stringResource(MochyGreeting.currentRes), accountName.ifBlank { stringResource(R.string.profile_greeting_fallback) }),
+                            text = stringResource(R.string.profile_greeting_format, stringResource(KmMusicGreeting.currentRes), accountName.ifBlank { stringResource(R.string.profile_greeting_fallback) }),
                             style = PageTitle.copy(
                                 fontSize = 18.sp,
                                 platformStyle = PlatformTextStyle(includeFontPadding = false),
