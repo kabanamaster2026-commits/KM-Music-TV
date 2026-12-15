@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- the tv app -->
-    <string name="tv_hii">hii!</string>
-    <string name="tv_tap_anything">Press any button to continue</string>
-    <string name="tv_welcome">welcome\nTo Mochy Music</string>
-    <string name="tv_lets_sync">Let\'s sync to your phone</string>
-    <string name="tv_skip_phone">Use Mochy without a phone</string>
+    <string name="tv_hii">Olá!</string>
+    <string name="tv_tap_anything">Pressiona OK para continuar</string>
+    <string name="tv_welcome">Bem-vindo\nà KM Music</string>
+    <string name="tv_lets_sync">Liga o teu telemóvel</string>
+    <string name="tv_skip_phone">Continuar sem telemóvel</string>
     <string name="tv_whats_your_name">What should we call you?</string>
     <string name="tv_continue">Continue</string>
     <string name="tv_whos_listening">Who\'s listening?</string>
@@ -71,7 +71,7 @@
 
     <string name="tv_sync_from_phone">Sync From Phone</string>
     <string name="tv_same_wifi">Make sure your phone is on the same Wi-Fi as this TV</string>
-    <string name="tv_pair_step_open">Open Mochy on your phone and go to Settings → Device integration → Add device</string>
+    <string name="tv_pair_step_open">Abre a aplicação de música no telemóvel e escolhe Ligar dispositivo</string>
     <string name="tv_pair_step_pick">Pick %1$s from the list</string>
     <string name="tv_pair_step_code">Type the code above</string>
     <string name="tv_from_phone">From %1$s</string>
@@ -81,9 +81,9 @@
     <string name="tv_controlled_from">Controlled from %1$s</string>
     <string name="tv_sync_looking">Looking for your phone…</string>
     <string name="tv_sync_syncing">Syncing your library…</string>
-    <string name="tv_sync_away">Your phone isn\'t around. Open Mochy on it, on the same Wi-Fi.</string>
+    <string name="tv_sync_away">Telemóvel não encontrado. Confirma que está na mesma rede Wi-Fi.</string>
     <string name="tv_sync_unlinked">Your phone unlinked this TV. The library stays here.</string>
-    <string name="tv_sync_failed">Couldn\'t sync. Make sure Mochy is up to date on both and try again.</string>
+    <string name="tv_sync_failed">Não foi possível sincronizar. Tenta novamente.</string>
     <string name="tv_sync_no_phone">No phone linked</string>
     <string name="tv_sync_just_now">Synced just now</string>
     <plurals name="tv_sync_minutes_ago">
@@ -96,7 +96,7 @@
     </plurals>
 
     <!-- the phone side of the tv link -->
-    <string name="tv_link_title">Mochy on your TV</string>
+    <string name="tv_link_title">KM Music na tua TV</string>
     <string name="tv_link_tap_to_unlink">Linked. Tap to unlink.</string>
     <string name="tv_link_found">TVs on this Wi-Fi</string>
     <string name="tv_link_enter_code">Type the code on %1$s</string>
@@ -113,8 +113,8 @@
     <string name="tv_on">On</string>
     <string name="tv_off">Off</string>
     <string name="tv_mochy_updates">Updates</string>
-    <string name="tv_mochy_support">Support Mochy</string>
-    <string name="tv_mochy_support_detail">Help keep it going</string>
+    <string name="tv_mochy_support">Sobre a KM Music</string>
+    <string name="tv_mochy_support_detail">KM Music by Neves</string>
 
     <!-- playing next, up in the tv's player -->
     <string name="tv_playing_next">Playing next</string>
