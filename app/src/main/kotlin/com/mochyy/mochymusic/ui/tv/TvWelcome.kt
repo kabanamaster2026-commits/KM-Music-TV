@@ -106,7 +106,7 @@ internal fun TvWelcome(onNext: () -> Unit) {
         ) {
             Text(
                 "KM MUSIC",
-                style = TvText.PageTitle.copy(fontSize = 62.sp, color = Color(0xFF22D69A)),
+                style = TvText.PageTitle.copy(fontSize = 62.sp, color = Color(0xFFE50914)),
             )
             Spacer(Modifier.height(22.dp))
             Text(
@@ -121,7 +121,7 @@ internal fun TvWelcome(onNext: () -> Unit) {
             Spacer(Modifier.height(44.dp))
             Text(
                 "Pressiona OK para continuar",
-                style = TvText.Item.copy(fontSize = 14.sp, color = Color(0xFF22D69A)),
+                style = TvText.Item.copy(fontSize = 14.sp, color = Color(0xFFE50914)),
             )
         }
     }
