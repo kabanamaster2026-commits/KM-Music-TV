@@ -55,16 +55,16 @@ import kotlin.math.roundToInt
 
 // the concept's colours: black ground, near-black cards, greys for anything that isn't the point
 internal object TvColors {
-    val Ground = Color(0xFF080B09)
-    val Card = Color(0xFF121915)
-    val CardRaised = Color(0xFF1C2821)
-    val Pill = Color(0xFF101713)
-    val PillEdge = Color(0xFF26372D)
-    val Placeholder = Color(0xFF64756A)
-    val Muted = Color(0xFF9AA99F)
-    val Faint = Color(0xFF607268)
-    val Ring = Color(0xFF1ED760)
-    val Dot = Color(0xFF26372D)
+    val Ground = Color(0xFF080808)
+    val Card = Color(0xFF121212)
+    val CardRaised = Color(0xFF202020)
+    val Pill = Color(0xFF101010)
+    val PillEdge = Color(0xFF351316)
+    val Placeholder = Color(0xFF666666)
+    val Muted = Color(0xFFBDBDBD)
+    val Faint = Color(0xFF777777)
+    val Ring = Color(0xFFE50914)
+    val Dot = Color(0xFF351316)
 }
 
 // laid out for a 960 x 540 dp tv: margins from the concept, the right side kept clear for the rail
