@@ -48,6 +48,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import coil3.compose.rememberAsyncImagePainter
 import com.mochyy.mochymusic.R
@@ -55,14 +56,13 @@ import com.mochyy.mochymusic.extensions.togglePlayPause
 import com.mochyy.mochymusic.extensions.toggleRepeatMode
 import com.mochyy.mochymusic.playback.PlayerConnection
 
-// the mochy mark at the top left, as on every concept page
+// KM Music wordmark
 @Composable
 internal fun TvLogo(modifier: Modifier = Modifier) {
-    Icon(
-        painter = painterResource(R.drawable.ic_mochy_mark),
-        contentDescription = null,
-        tint = Color.White,
-        modifier = modifier.size(22.dp),
+    Text(
+        "KM",
+        style = TvText.PageTitle.copy(fontSize = 19.sp, color = TvColors.Ring),
+        modifier = modifier,
     )
 }
 
