@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- usage at the top of the page -->
+    <string name="storage_overall">Geral</string>
+    <string name="storage_legend_mochy">KM Music</string>
+    <string name="storage_legend_yours">Teu armazenamento</string>
+    <string name="storage_free">%1$s livres</string>
+    <string name="storage_measuring">Calculando quanto espaço o KM Music ocupa…</string>
+    <string name="storage_uses">O KM Music usa %1$s do teu armazenamento (%2$s), dividido em</string>
+    <string name="storage_uses_drives">O KM Music usa %1$s em %2$d unidades, dividido em</string>
+    <string name="storage_breakdown_title">Uso de dados do app KM Music</string>
+    <string name="storage_legend_cache">Cache</string>
+    <string name="storage_legend_downloads">Músicas transferidas e ficheiros locais</string>
+    <string name="storage_legend_database">Banco de dados</string>
+    <string name="storage_legend_app_data">Dados do aplicativo</string>
+
+    <!-- cutting the junk -->
+    <string name="storage_junk_title">Veja algumas coisas que você pode fazer para liberar espaço</string>
+    <string name="storage_hint_full">Teu telemóvel está quase cheio.</string>
+    <string name="storage_hint_cache">O cache é o mais fácil de limpar. Isso libera %1$s, e as músicas serão transmitidas novamente quando você as reproduzir.</string>
+    <string name="storage_hint_downloads">Os transferências ocupam mais espaço. Em Gerenciar transferências, você encontra os maiores e os que quase não reproduz.</string>
+    <string name="storage_cache_limit">Definir limite do cache de música</string>
+    <string name="storage_cache_none">Sem cache</string>
+    <string name="storage_cache_unlimited">Ilimitado</string>
+    <string name="storage_cache_off">Desativado</string>
+    <string name="storage_cache_mb">%1$d MB</string>
+    <string name="storage_cache_gb">%1$d GB</string>
+    <string name="storage_cache_applies_later">O novo limite será aplicado na próxima vez que você abrir o KM Music.</string>
+    <string name="storage_remove_downloads">Remover todos os transferências</string>
+    <string name="storage_remove_downloads_title">Remover todos os transferências?</string>
+    <string name="storage_remove_downloads_message">Todas as músicas transferidas serão excluídas deste telemóvel. Elas continuarão na tua biblioteca e serão transmitidas novamente quando você as reproduzir, portanto será necessária uma ligação.</string>
+    <string name="storage_clear_cache">Remover todo o cache de músicas e capas</string>
+    <string name="storage_clear_cache_title">Limpar o cache?</string>
+    <string name="storage_clear_cache_message">As músicas mantidas em cache e as capas salvas serão excluídas. Elas voltarão conforme você reproduzir músicas e navegar. Tua biblioteca e teus transferências continuarão como estão.</string>
+    <string name="storage_clear_cache_action">Limpar cache</string>
+    <string name="storage_manage_downloads">Gerenciar transferências</string>
+
+    <!-- where things are saved, and exporting songs -->
+    <string name="storage_or">Ou</string>
+    <string name="storage_downloads_place">Escolher onde salvar os transferências</string>
+    <string name="storage_cache_place">Escolher onde salvar o cache</string>
+    <string name="storage_export_downloads">Exportar músicas transferidas como uma pasta</string>
+    <string name="storage_moving">Movendo… %1$d%%</string>
+    <string name="storage_move_failed">Não foi possível mover tudo, então nada foi alterado. Tenta novamente.</string>
+    <string name="storage_place_phone">Este telemóvel</string>
+    <string name="storage_place_card">Cartão de memória</string>
+    <string name="storage_place_sheet_downloads">Onde os transferências são salvos</string>
+    <string name="storage_place_sheet_cache">Onde o cache é salvo</string>
+    <string name="storage_place_note_downloads">Todas as músicas transferidas serão movidas, e tuas letras permanecerão com elas. O KM Music será reiniciado uma vez para concluir.</string>
+    <string name="storage_place_note_cache">O cache começará do zero no novo local. O KM Music será reiniciado uma vez para concluir.</string>
+    <string name="storage_place_card_note">Em um cartão de memória, o KM Music salva em tua própria pasta, que o Android apaga se o KM Music for desinstalado.</string>
+    <string name="storage_place_choose_folder">Escolher uma pasta</string>
+    <string name="storage_place_folder_note">O KM Music salvará os ficheiros em uma pasta KM Music dentro da pasta escolhida, sem alterar os outros ficheiros.</string>
+    <string name="storage_place_access_needed">Para salvar em %1$s, o KM Music precisa de acesso a todos os ficheiros. O Android solicitará isso nas Configurações.</string>
+    <string name="storage_place_allow_access">Permitir acesso</string>
+    <string name="storage_place_no_access">O KM Music não recebeu acesso e não pode salvar nesse local. Permita o acesso ou escolha outra pasta.</string>
+    <string name="storage_place_folder_unsupported">Essa pasta não pode ser usada. Escolha uma pasta neste telemóvel ou em um cartão de memória.</string>
+    <string name="storage_place_free">%1$s livres de %2$s</string>
+    <string name="storage_place_here_now">Salvo aqui atualmente</string>
+    <string name="storage_place_no_room">Espaço insuficiente</string>
+    <string name="storage_place_move">Mover para cá</string>
+    <string name="storage_place_move_downloads_title">Mover os transferências para %1$s?</string>
+    <string name="storage_place_move_cache_title">Mover o cache para %1$s?</string>
+    <string name="storage_place_move_downloads_message">Os transferências serão pausados enquanto %1$s é copiado. O KM Music será reiniciado quando terminar, e a cópia antiga será removida.</string>
+    <string name="storage_place_move_cache_message">O cache atual será limpo e o KM Music será reiniciado. Depois, as músicas reproduzidas serão armazenadas no novo local.</string>
+    <string name="storage_place_move_action">Mover e reiniciar</string>
+
+    <string name="storage_export_sheet_title">Exportar músicas transferidas</string>
+    <string name="storage_export_note">Elas serão copiadas para uma pasta KM Music-preserve no local escolhido. Seus transferências permanecerão onde estão.</string>
+    <string name="storage_export_layout_playlists">Músicas e listas de reprodução</string>
+    <string name="storage_export_layout_playlists_detail">Uma pasta para cada lista de reprodução e para as músicas curtidas; as demais vão para Música</string>
+    <string name="storage_export_layout_albums">Álbuns</string>
+    <string name="storage_export_layout_albums_detail">Uma pasta para cada álbum; as músicas sem álbum vão para Música</string>
+    <string name="storage_export_covers">Capas</string>
+    <string name="storage_export_lyrics">Letras</string>
+    <string name="storage_export_pick">Escolher uma pasta</string>
+    <string name="storage_export_progress">Exportando… %1$d de %2$d</string>
+    <string name="storage_export_starting">Preparando as músicas…</string>
+    <string name="storage_export_failed">A exportação foi interrompida. Confira a pasta escolhida e tenta novamente.</string>
+    <plurals name="storage_export_done">
+        <item quantity="one">%d música exportada</item>
+        <item quantity="other">%d músicas exportadas</item>
+    </plurals>
+    <plurals name="storage_export_skipped">
+        <item quantity="one">%d música não foi totalmente transferida e foi ignorada</item>
+        <item quantity="other">%d músicas não foram totalmente transferidas e foram ignoradas</item>
+    </plurals>
+    <string name="storage_export_folder_music" translatable="false">Música</string>
+    <string name="storage_export_folder_playlists" translatable="false">Playlist</string>
+    <string name="storage_export_folder_albums" translatable="false">Álbuns</string>
+    <string name="storage_export_folder_liked" translatable="false">Músicas curtidas</string>
+
+    <!-- moving to a new phone -->
+    <string name="storage_transfer_title">Vai trocar de telemóvel? Leve tudo com você</string>
+    <string name="storage_export_user_data">Exportar dados do utilizador</string>
+    <string name="storage_import_user_data">Importar dados do utilizador</string>
+    <string name="storage_transfer_exporting">Exportando…</string>
+    <string name="storage_transfer_exporting_percent">Exportando… %1$d%%</string>
+    <string name="storage_transfer_exported">Exportação concluída! Importe o ficheiro .zip no KM Music do outro telemóvel</string>
+    <string name="storage_transfer_importing">Importando…</string>
+    <string name="storage_transfer_importing_percent">Importando… %1$d%%, o KM Music será reiniciado quando terminar</string>
+    <string name="storage_transfer_restarting">Concluído, reiniciando…</string>
+    <string name="storage_import_title">Substituir tua biblioteca?</string>
+    <string name="storage_import_message">Tudo o que está no KM Music agora será substituído pelo conteúdo da exportação, incluindo biblioteca, histórico, transferências e configurações. Seus logins serão mantidos. O KM Music será reiniciado uma vez para concluir.</string>
+    <string name="storage_import_action">Escolher o ficheiro .zip</string>
+    <string name="storage_legend_local_covers">Capas das músicas locais</string>
+    <string name="storage_clear_local_covers">Limpar capas das músicas locais</string>
+    <string name="storage_local_covers_detail">%1$s em imagens salvas dos teus ficheiros de música</string>
+    <string name="storage_clear_local_covers_title">Limpar as capas das músicas locais?</string>
+    <string name="storage_clear_local_covers_message">As imagens salvas pelo KM Music dos teus ficheiros de música serão excluídas. Suas músicas e os ficheiros originais não serão alterados. A capa de cada música será recuperada quando ela tocar. Para recuperar todas, acede Biblioteca → Local → Verificar novamente.</string>
+    <string name="storage_clear_local_covers_action">Limpar capas</string>
+    <string name="storage_export_destination">Onde exportar</string>
+    <string name="storage_export_to_card">Exportar para %1$s</string>
+    <string name="storage_export_card_detail">Salva na pasta KM Music-preserve do cartão de memória</string>
+    <string name="storage_export_pick_folder">Outra pasta</string>
+    <string name="storage_export_pick_folder_detail">Escolha qualquer pasta neste telemóvel ou em um cartão de memória</string>
+</resources>
