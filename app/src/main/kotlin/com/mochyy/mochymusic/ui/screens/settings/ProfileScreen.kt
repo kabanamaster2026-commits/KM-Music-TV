@@ -1,4 +1,4 @@
-// the mochy page, a dark header holds the profile id card over a dot grid with a giant mochy column sliding up the right edge, pull the header down and it fills the screen and the card flips to a scratch off barcode that opens the month's recap, and below are listening time, version and settings
+// KM Music profile and settings hub
 
 package com.mochyy.mochymusic.ui.screens.settings
 
@@ -206,7 +206,7 @@ import kotlin.random.Random
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 import com.mochyy.mochymusic.ui.component.rememberResourcePainter
 
-private object MochyGreeting {
+private object KmMusicGreeting {
     private fun pick() = listOf(
         R.string.profile_greeting_hello_again,
         R.string.profile_greeting_hey,
@@ -335,7 +335,7 @@ fun ProfileScreen(navController: NavController) {
     val time = rememberRecapTime(running = !storyCovering, held = { headerCovered || profile.holdsPage || profileSheet.isOpen || obscured.value })
     val measurer = rememberTextMeasurer()
     val giant = remember {
-        GiantTextState("MOCHY", filledRows = 0..0).apply { color = { lerp(HeaderSurfaceText, StoryTextDark, expand) } }
+        GiantTextState("KM MUSIC", filledRows = 0..0).apply { color = { lerp(HeaderSurfaceText, StoryTextDark, expand) } }
     }
 
     // whether there's a recap waiting, so the pull hint can say so now and then
@@ -481,7 +481,7 @@ fun ProfileScreen(navController: NavController) {
     val glassState = remember { GlassState() }
     val bottomBarInset = LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateBottomPadding()
 
-    // the Mochy page, and over it the profile page when the card has been tapped
+    // the KM Music profile page, and over it the profile page when the card has been tapped
     Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
         BoxWithConstraints(
             modifier = Modifier
@@ -874,7 +874,7 @@ fun ProfileScreen(navController: NavController) {
                         if (landscape) {
                             Spacer(Modifier.height(statusBarTop + 30.dp))
                             Text(
-                                text = stringResource(R.string.profile_greeting_format, stringResource(MochyGreeting.currentRes), accountName.ifBlank { stringResource(R.string.profile_greeting_fallback) }),
+                                text = stringResource(R.string.profile_greeting_format, stringResource(KmMusicGreeting.currentRes), accountName.ifBlank { stringResource(R.string.profile_greeting_fallback) }),
                                 style = PageTitle,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -885,86 +885,21 @@ fun ProfileScreen(navController: NavController) {
                             Spacer(Modifier.height(26.dp))
                         }
 
-                        val openDevSpace: (Int) -> Unit = remember(zoomOutState, navController) {
-                            { personIndex ->
-                                zoomOutState.dismissAll()
-                                navController.navigate("developer_space?person=$personIndex")
-                            }
-                        }
-                        val hasUpdate = updateState is com.mochyy.mochymusic.core.updater.UpdateState.Available
-
-                        SectionHeading(stringResource(R.string.profile_section_what_to_do))
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            ActionTile(
-                                iconRes = R.drawable.settings,
-                                label = stringResource(R.string.profile_open_settings),
-                                onClick = { navController.navigate("mochy_settings") },
-                                modifier = Modifier.weight(1f),
-                            )
-                            ActionTile(
-                                iconRes = R.drawable.stats,
-                                label = stringResource(R.string.profile_listening_stats),
-                                onClick = { navController.navigate("stats") },
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                        Spacer(Modifier.height(12.dp))
-                        MascotBannerCard(
-                            mascotRes = R.drawable.mochy_box,
-                            title = stringResource(R.string.profile_module_store),
-                            onClick = {
-                                navController.navigate(
-                                    if (ModuleFeed.FeedUrl.isNotBlank()) ModuleBrowserRoute else "modules",
-                                )
-                            },
-                        )
-
-                        val menuState = com.mochyy.mochymusic.ui.component.LocalMenuState.current
-                        val rewrapCard = com.mochyy.mochymusic.ui.component.rememberRewrapHero()
-
                         Spacer(Modifier.height(26.dp))
-                        SectionHeading(stringResource(R.string.profile_section_mochy_stuff))
-                        if (rewrapCard != null) {
-                            com.mochyy.mochymusic.ui.component.RewrapPillBanner(
-                                card = rewrapCard,
-                                onClick = { menuState.showRewarpStory() },
-                            )
-                            Spacer(Modifier.height(12.dp))
-                        }
-                        VersionCard(
-                            hasUpdate = hasUpdate,
-                            onCardClick = { zoomOutState.showUpdateSheet(updateState, onOpenDevSpace = openDevSpace) },
+                        Text(
+                            text = "KM Music by Neves",
+                            style = TextStyle(
+                                fontFamily = InterFontFamily,
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 14.sp,
+                                color = Color.White.copy(alpha = 0.62f),
+                                letterSpacing = 0.2.sp,
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 12.dp, bottom = 180.dp),
                         )
-                        Spacer(Modifier.height(12.dp))
-                        DeveloperCard(onClick = { zoomOutState.showAboutSheet(onOpenDevSpace = openDevSpace) })
-                        Spacer(Modifier.height(12.dp))
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            SupportTile(
-                                onClick = { zoomOutState.showSupportSheet() },
-                                modifier = Modifier.weight(1f),
-                            )
-                            PlaygroundTile(
-                                onClick = { navController.navigate(DevPlaygroundRoute) },
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                        Spacer(Modifier.height(12.dp))
-                        MascotBannerCard(
-                            mascotRes = R.drawable.mochy_discord,
-                            eyebrow = stringResource(R.string.profile_join_bar_eyebrow),
-                            title = stringResource(R.string.profile_join_bar_title),
-                            contentDescription = stringResource(R.string.profile_discord_cd),
-                            onClick = { context.openDevUrl(DiscordUrl) },
-                        )
-                        Spacer(Modifier.height(12.dp))
-                        SocialsTile(onClick = { navController.navigate(SocialRoutes.Socials) })
-                        Spacer(Modifier.height(180.dp))
+
                     }
                     },
                 )
@@ -1021,8 +956,8 @@ fun ProfileScreen(navController: NavController) {
                         .padding(start = HomeContentInset, end = HomeContentInset, top = statusBarTop + TopBarLogoTop),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_mochy_mark),
-                        contentDescription = "Mochy",
+                        painter = painterResource(R.drawable.ic_launcher_mark),
+                        contentDescription = "KM Music",
                         tint = Color.White,
                         modifier = Modifier
                             .size(width = 31.dp, height = 34.dp)
