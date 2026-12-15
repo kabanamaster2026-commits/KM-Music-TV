@@ -48,11 +48,6 @@ jobs:
           if settings.exists():
               settings.write_text(settings.read_text().replace('rootProject.name = "mochy"', 'rootProject.name = "KM Music"'))
           PY
-      - name: Build ARM64 FOSS debug APK
-        working-directory: upstream
-        run: |
-          chmod +x gradlew
-          ./gradlew --no-daemon :app:assembleFossArm64Debug
       - name: Copy complete adapted source into KM Music TV repository
         run: |
           rsync -a --delete --exclude='.git' --exclude='.github/' upstream/ ./
@@ -63,10 +58,14 @@ jobs:
             git commit -m "Import KM Music Android TV source"
             git push
           fi
+      - name: Build ARM64 FOSS debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleFossArm64Debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: KM-Music-TV-arm64-debug
-          path: upstream/app/build/outputs/apk/foss/arm64/debug/*.apk
+          path: app/build/outputs/apk/foss/arm64/debug/*.apk
           if-no-files-found: error
           retention-days: 14
