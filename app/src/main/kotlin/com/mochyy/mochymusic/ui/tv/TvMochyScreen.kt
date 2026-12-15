@@ -8,7 +8,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 @Composable
-internal fun TvMochyScreen(profile: com.mochyy.mochymusic.link.tv.TvProfile) {
+internal fun TvAboutScreen() {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text("KM Music by Neves", style = TvText.PageTitle)
     }
