@@ -1938,7 +1938,7 @@ fun HomeScreen(
                         Icon(
                             painter = painterResource(R.drawable.ic_km_play_mark),
                             contentDescription = "KM Music",
-                            tint = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: Color.White,
+                            tint = Color(0xFFFF1744),
                             modifier = Modifier
                                 .launchMarkTarget()
                                 .size(HomeMarkWidth, HomeMarkHeight)
