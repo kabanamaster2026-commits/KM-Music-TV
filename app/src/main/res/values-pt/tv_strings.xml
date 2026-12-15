@@ -34,10 +34,10 @@
 
     <string name="tv_tab_all">Tudo</string>
     <string name="tv_cached">Em cache</string>
-    <string name="tv_local_and_downloaded">Locais e transferidas</string>
+    <string name="tv_local_and_downloaded">Músicas locais e transferidas</string>
     <string name="tv_imported">Importadas</string>
-    <string name="tv_downloaded_here">Baixadas nesta TV</string>
-    <string name="tv_local_files">Arquivos de música</string>
+    <string name="tv_downloaded_here">Transferidas para esta TV</string>
+    <string name="tv_local_files">Ficheiros de música</string>
     <string name="tv_on_your_phone">No teu telemóvel</string>
 
     <string name="tv_end_of_line">Fim da fila</string>
@@ -55,15 +55,15 @@
     </plurals>
 
     <string name="tv_follow">Seguir</string>
-    <string name="tv_following">Seguindo</string>
+    <string name="tv_following">A seguir</string>
     <string name="tv_similar_artists">artistas semelhantes</string>
 
     <string name="tv_lyrics">Letras</string>
     <string name="tv_lyrics_provider">Serviço de letras</string>
     <string name="tv_song_info">Informações da música</string>
-    <string name="tv_flagship_square">Player quadrado</string>
-    <string name="tv_like">Curtir</string>
-    <string name="tv_unlike">Remover curtida</string>
+    <string name="tv_flagship_square">Reprodutor quadrado</string>
+    <string name="tv_like">Gosto</string>
+    <string name="tv_unlike">Remover gosto</string>
     <string name="tv_go_to_album">Ir para o álbum</string>
     <string name="tv_go_to_artist">Ir para %1$s</string>
     <string name="tv_go_to_playlists">Ir para listas de reprodução</string>
@@ -72,17 +72,17 @@
     <string name="tv_sync_from_phone">Sincronizar do telemóvel</string>
     <string name="tv_same_wifi">Confirma se teu telemóvel está na mesma rede Wi-Fi que esta TV</string>
     <string name="tv_pair_step_open">Abre a KM Music no telemóvel e escolhe Definições → Ligar dispositivo → Adicionar dispositivo</string>
-    <string name="tv_pair_step_pick">Escolha %1$s na lista</string>
-    <string name="tv_pair_step_code">Digite o código acima</string>
+    <string name="tv_pair_step_pick">Escolhe %1$s na lista</string>
+    <string name="tv_pair_step_code">Introduz o código acima</string>
     <string name="tv_from_phone">De %1$s</string>
     <string name="tv_sync_now">Sincronizar agora</string>
     <string name="tv_copy_all">Copiar todas as músicas para cá</string>
     <string name="tv_unlink">Desconectar</string>
     <string name="tv_controlled_from">Controlado por %1$s</string>
-    <string name="tv_sync_looking">Procurando teu telemóvel…</string>
-    <string name="tv_sync_syncing">Sincronizando tua biblioteca…</string>
+    <string name="tv_sync_looking">À procura do teu telemóvel…</string>
+    <string name="tv_sync_syncing">A sincronizar a tua biblioteca…</string>
     <string name="tv_sync_away">Não foi possível encontrar o telemóvel. Confirma que está ligado à mesma rede Wi-Fi.</string>
-    <string name="tv_sync_unlinked">Teu telemóvel desconectou esta TV. A biblioteca continuará aqui.</string>
+    <string name="tv_sync_unlinked">O teu telemóvel desligou esta TV. A biblioteca continuará disponível.</string>
     <string name="tv_sync_failed">Não foi possível sincronizar. Tenta novamente.</string>
     <string name="tv_sync_no_phone">Nenhum telemóvel ligado</string>
     <string name="tv_sync_just_now">Sincronizado agora mesmo</string>
@@ -99,11 +99,11 @@
     <string name="tv_link_title">KM Music na tua TV</string>
     <string name="tv_link_tap_to_unlink">Ligado. Toca para desligar.</string>
     <string name="tv_link_found">TVs nesta rede Wi-Fi</string>
-    <string name="tv_link_enter_code">Digite o código exibido em %1$s</string>
+    <string name="tv_link_enter_code">Introduz o código apresentado em %1$s</string>
     <string name="tv_link_code_label">Código de 6 dígitos</string>
     <string name="tv_link_pair">Ligar</string>
     <string name="tv_link_pairing">Conectando…</string>
-    <string name="tv_link_channel">Conexão com a TV</string>
+    <string name="tv_link_channel">Ligação à TV</string>
 
     <!-- the tv's mochy page -->
     <string name="tv_mochy">Sobre a KM Music</string>
@@ -131,10 +131,10 @@
     <string name="tv_menu_sent">A reproduzir em %1$s</string>
     <string name="tv_menu_next_sent">Adicionado à fila de %1$s</string>
     <string name="tv_menu_unreachable">Não foi possível contactar %1$s. Confirma que a KM Music está aberta nesse dispositivo.</string>
-    <string name="tv_menu_nothing_on">Nada sendo reproduzido</string>
-    <string name="tv_link_open_now">Aberto agora. Toque para desconectar.</string>
+    <string name="tv_menu_nothing_on">Nada a reproduzir</string>
+    <string name="tv_link_open_now">Aberto. Toca para desligar.</string>
     <string name="tv_link_control_title">Abrir agora</string>
-    <string name="tv_link_control_detail">Reproduza, avance e altere o reprodutor por aqui</string>
+    <string name="tv_link_control_detail">Reproduz, avança e controla o leitor a partir daqui</string>
 
     <!-- the phone's tv page, its notices, the tv's banner and the tv's song panel -->
     <string name="tv_link_notify">Avisar quando a TV sincronizar</string>
@@ -142,24 +142,24 @@
     <string name="tv_link_status_open">Aberto agora</string>
     <string name="tv_link_status_open_synced">Aberto agora · sincronizado %1$s</string>
     <string name="tv_link_status_seen">Última vez aberto %1$s</string>
-    <string name="tv_link_status_waiting">Aguardando o KM Music abrir nele</string>
+    <string name="tv_link_status_waiting">À espera que a KM Music abra no dispositivo</string>
     <string name="tv_link_status_connected">Ligado a %1$s</string>
-    <string name="tv_link_status_connected_detail">Tua biblioteca está sincronizada</string>
+    <string name="tv_link_status_connected_detail">A tua biblioteca está sincronizada</string>
     <string name="tv_link_status_streaming">Transmitindo para %1$s</string>
-    <string name="tv_link_status_streaming_detail">Seus transferências estão sendo reproduzidos na TV a partir deste telemóvel</string>
+    <string name="tv_link_status_streaming_detail">As tuas transferências estão a ser reproduzidas na TV a partir deste telemóvel</string>
     <string name="tv_link_events_channel">Sincronização da TV</string>
     <string name="tv_link_notice_connected">Ligado a %1$s</string>
-    <string name="tv_link_notice_connected_detail">Tua TV pode sincronizar e transmitir conteúdo deste telemóvel</string>
+    <string name="tv_link_notice_connected_detail">A tua TV pode sincronizar e reproduzir música a partir deste telemóvel</string>
     <string name="tv_link_notice_synced">%1$s está sincronizado</string>
-    <string name="tv_link_notice_synced_detail">Tua TV recebeu tuas curtidas, listas de reprodução e transferências mais recentes</string>
+    <string name="tv_link_notice_synced_detail">A tua TV já tem os teus gostos, listas de reprodução e transferências mais recentes</string>
     <string name="tv_toast_connected">Ligado a %1$s</string>
-    <string name="tv_toast_connected_detail">Sincronizando tua biblioteca agora</string>
+    <string name="tv_toast_connected_detail">A sincronizar a tua biblioteca</string>
     <string name="tv_toast_synced">Sincronizado com %1$s</string>
-    <string name="tv_toast_synced_detail">Tua biblioteca está atualizada</string>
+    <string name="tv_toast_synced_detail">A tua biblioteca está atualizada</string>
     <string name="tv_info_about">Sobre</string>
     <string name="tv_info_go_to">Ir para</string>
-    <string name="tv_info_source">A reproduzir de</string>
-    <string name="tv_info_source_unknown">Ainda procurando a origem da reprodução</string>
+    <string name="tv_info_source">A reproduzir a partir de</string>
+    <string name="tv_info_source_unknown">Ainda não foi possível identificar a origem da reprodução</string>
     <string name="tv_info_close">Fechar</string>
 
     <!-- pairing by sheet and by address -->
