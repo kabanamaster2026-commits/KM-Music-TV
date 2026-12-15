@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="terms_of_use_title">Termos de utilização</string>
+    <string name="terms_of_use_body">A KM Music é uma aplicação de reprodução de música desenvolvida e mantida por Neves. É uma aplicação independente e não está afiliada, não é patrocinada nem é operada por serviços de música, editoras discográficas ou artistas cujo conteúdo possa ser acedido através da aplicação. A KM Music não aloja nem é proprietária das músicas, vídeos, letras ou imagens reproduzidos através de serviços externos; todos os direitos pertencem aos respetivos titulares. É responsável pela utilização que faz da aplicação e deve cumprir a legislação aplicável e os termos dos serviços a que se ligar. As integrações opcionais e os módulos de terceiros podem ser fornecidos por programadores externos; utilize apenas fontes em que confie. A aplicação é disponibilizada tal como está, sem garantias de funcionamento contínuo dos serviços externos ou da sua disponibilidade. Estes termos podem ser atualizados e a versão mais recente será apresentada sempre que necessário. Ao continuar a utilizar a KM Music, aceita estes termos.</string>
+    <string name="terms_of_use_accept">Compreendo</string>
+</resources>
