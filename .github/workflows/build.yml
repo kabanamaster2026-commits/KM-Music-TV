@@ -50,7 +50,10 @@ jobs:
           PY
       - name: Copy complete adapted source into KM Music TV repository
         run: |
-          rsync -a --delete --exclude='.git' --exclude='.github/' upstream/ ./
+          SOURCE_DIR="$(mktemp -d)"
+          cp -a upstream/. "$SOURCE_DIR/"
+          rsync -a --delete --exclude='.git' --exclude='.github/' "$SOURCE_DIR/" ./
+          rm -rf "$SOURCE_DIR"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
