@@ -56,7 +56,7 @@ internal fun TvProfilePicker(onPick: (TvProfile) -> Unit, onAdd: () -> Unit) {
 
     Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(stringResource(R.string.tv_whos_listening), style = TvText.PageTitle.copy(fontSize = 40.sp, color = TvColors.Muted))
+            Text("Quem vai ouvir?", style = TvText.PageTitle.copy(fontSize = 40.sp, color = Color.White))
             Spacer(Modifier.height(36.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(36.dp)) {
                 profiles.forEachIndexed { index, profile ->
@@ -75,7 +75,7 @@ internal fun TvProfilePicker(onPick: (TvProfile) -> Unit, onAdd: () -> Unit) {
                         }
                     }
                 }
-                TvProfileCircle(name = stringResource(R.string.tv_add_profile), reveal = Modifier.tvReveal("add", seen, delayMillis = profiles.size * 80), onClick = onAdd) {
+                TvProfileCircle(name = "Adicionar perfil", reveal = Modifier.tvReveal("add", seen, delayMillis = profiles.size * 80), onClick = onAdd) {
                     Icon(painterResource(R.drawable.add), contentDescription = null, tint = Color.Black, modifier = Modifier.size(64.dp))
                 }
             }
