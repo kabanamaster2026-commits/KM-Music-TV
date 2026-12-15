@@ -122,7 +122,6 @@ import com.mochyy.mochymusic.constants.HomeStyleKey
 import com.mochyy.mochymusic.constants.HomeHiddenSectionsKey
 import com.mochyy.mochymusic.constants.HomeSectionOrderKey
 import com.mochyy.mochymusic.constants.ProfilePicUriKey
-import com.mochyy.mochymusic.ui.screens.profiles.rememberProfilePopupAnchor
 import com.mochyy.mochymusic.constants.ThumbnailCornerRadius
 import com.mochyy.mochymusic.db.entities.Album
 import com.mochyy.mochymusic.db.entities.Artist
@@ -1976,60 +1975,7 @@ fun HomeScreen(
                         )
                     }
 
-                    val (profileAnchorMod, openProfilePopup) = rememberProfilePopupAnchor(
-                        anchorId = "home",
-                        navController = navController,
-                        popupSheets = menuState,
-                        showEditHome = true,
-                    )
-                    Box(
-                        modifier = Modifier
-                            .launchRise(order = 0, distance = HomeTopBarRise)
-                            .graphicsLayer {
-                                val scale = 1f - (topBarProgressState.value * 0.1f)
-                                scaleX = scale
-                                scaleY = scale
-                                transformOrigin = TransformOrigin(1f, 0.5f)
-                            }
-                            .height(44.dp)
-                            .clip(RoundedCornerShape(50))
-                            .clickable(onClick = openProfilePopup),
-                        contentAlignment = Alignment.CenterEnd
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(vertical = 4.dp)
-                        ) {
-                            val avatarBoundsModifier = profileAnchorMod
-                            if (profileImageUrl != null) {
-                                AsyncImage(
-                                    model = profileImageRequest,
-                                    placeholder = painterResource(R.drawable.person),
-                                    error = painterResource(R.drawable.person),
-                                    contentDescription = stringResource(R.string.profile_label),
-                                    modifier = avatarBoundsModifier
-                                        .size(36.dp)
-                                        .clip(CircleShape),
-                                    contentScale = ContentScale.Crop
-                                )
-                            } else {
-                                Box(
-                                    modifier = avatarBoundsModifier
-                                        .size(36.dp)
-                                        .clip(CircleShape)
-                                        .background(MaterialTheme.colorScheme.surfaceVariant),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.person),
-                                        contentDescription = stringResource(R.string.profile_label),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
+
                 }
                 }
             }
