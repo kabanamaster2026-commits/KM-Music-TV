@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -51,6 +52,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.link.PhoneFiles
@@ -133,6 +135,13 @@ internal fun TvLibraryScreen(viewModel: LibraryHomeViewModel = hiltViewModel()) 
             label = "tvLibraryTab",
         ) { shownTab ->
         val cards = cardsFor(shownTab)
+        val firstCard = remember { FocusRequester() }
+        LaunchedEffect(shownTab, cards.firstOrNull()?.key) {
+            if (cards.isNotEmpty()) {
+                delay(80)
+                runCatching { firstCard.requestFocus() }
+            }
+        }
         CompositionLocalProvider(LocalBringIntoViewSpec provides TvColumnPivot) {
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
@@ -144,8 +153,8 @@ internal fun TvLibraryScreen(viewModel: LibraryHomeViewModel = hiltViewModel()) 
                 if (cards.isEmpty()) {
                     item(span = { GridItemSpan(2) }) { Text(stringResource(R.string.tv_nothing_here), style = TvText.Body) }
                 }
-                items(cards, key = { it.key }, span = { GridItemSpan(if (it.wide) 2 else 1) }) { card ->
-                    TvLibraryCard(card) { actions.navController.navigate(card.route) }
+                itemsIndexed(cards, key = { _, card -> card.key }, span = { _, card -> GridItemSpan(if (card.wide) 2 else 1) }) { index, card ->
+                    TvLibraryCard(card, modifier = if (index == 0) Modifier.focusRequester(firstCard) else Modifier) { actions.navController.navigate(card.route) }
                 }
             }
         }
@@ -183,10 +192,10 @@ private fun TvLibraryTabLabel(text: String, selected: Boolean, onPick: () -> Uni
 }
 
 @Composable
-private fun TvLibraryCard(card: TvShelfCard, onClick: () -> Unit) {
+private fun TvLibraryCard(card: TvShelfCard, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(20.dp)
     Box(
-        Modifier
+        modifier
             .fillMaxWidth()
             .height(if (card.wide) 132.dp else 100.dp)
             .tvClickable(shape = shape, focusedScale = 1.03f, onClick = onClick)
