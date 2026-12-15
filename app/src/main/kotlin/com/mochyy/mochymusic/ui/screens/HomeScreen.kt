@@ -548,9 +548,9 @@ private fun HomeShell() {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_mochy_mark),
-                contentDescription = "Mochy",
-                tint = Color.White,
+                painter = painterResource(R.drawable.ic_km_play_mark),
+                contentDescription = "KM Music",
+                tint = Color(0xFFE50914),
                 modifier = Modifier
                     .launchMarkTarget()
                     .size(HomeMarkWidth, HomeMarkHeight)
@@ -1936,8 +1936,8 @@ fun HomeScreen(
                     // the brand mark over the hero, swapped for a bold home once the hero scrolls away, and it's where the launch intro lands the splash mark
                     Box(contentAlignment = Alignment.CenterStart) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_mochy_mark),
-                            contentDescription = "Mochy",
+                            painter = painterResource(R.drawable.ic_km_play_mark),
+                            contentDescription = "KM Music",
                             tint = com.mochyy.mochymusic.ui.theme.LookTheme.ink ?: Color.White,
                             modifier = Modifier
                                 .launchMarkTarget()
