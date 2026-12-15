@@ -502,8 +502,8 @@ fun AllTimeHitsCard(
 }
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
-private val HomeMarkWidth = 26.dp
-private val HomeMarkHeight = 29.dp
+private val HomeMarkWidth = 36.dp
+private val HomeMarkHeight = 36.dp
 private val HomeTopBarRise = 16.dp
 
 // home before the player service is up, the top bar, hero and bones in exactly the same places so the swap to the real thing can't be seen
@@ -547,7 +547,7 @@ private fun HomeShell() {
             verticalAlignment = Alignment.CenterVertically
         ) {
             androidx.compose.foundation.Image(
-                painter = painterResource(R.drawable.km_music_logo),
+                painter = painterResource(R.drawable.km_music_wordmark),
                 contentDescription = "KM Music",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
@@ -1935,7 +1935,7 @@ fun HomeScreen(
                     // the brand mark over the hero, swapped for a bold home once the hero scrolls away, and it's where the launch intro lands the splash mark
                     Box(contentAlignment = Alignment.CenterStart) {
                         androidx.compose.foundation.Image(
-                            painter = painterResource(R.drawable.km_music_logo),
+                            painter = painterResource(R.drawable.km_music_wordmark),
                             contentDescription = "KM Music",
                             contentScale = ContentScale.Fit,
                             modifier = Modifier
