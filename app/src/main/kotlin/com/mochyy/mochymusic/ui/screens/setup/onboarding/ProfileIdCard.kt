@@ -137,7 +137,7 @@ internal fun ProfileIdCard(
                     .padding(start = unit * 20f, top = unit * 15f, end = unit * 10f, bottom = unit * 14f),
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_mochy_mark),
+                    painter = painterResource(R.drawable.ic_launcher_mark),
                     contentDescription = null,
                     tint = mutedText,
                     modifier = Modifier.size(width = unit * 14f, height = unit * 15.5f),
@@ -232,7 +232,7 @@ internal fun ProfileIdCard(
                 }
             }
             MarqueeStrip(
-                text = "MOCHY",
+                text = "KM MUSIC",
                 color = if (silver) Color(0xFF2B2B30).copy(alpha = 0.78f) else Color(0xFFDCDCDC),
                 background = if (silver) Color.Black.copy(alpha = 0.16f) else Color(0xFF222222),
                 modifier = Modifier
