@@ -12,7 +12,7 @@
     <string name="onb_selected">Selected</string>
 
     <!-- welcome -->
-    <string name="onb_welcome_title">Welcome to\nmochy!</string>
+    <string name="onb_welcome_title">Welcome to\nKM Music!</string>
     <string name="onb_welcome_subtitle">A way to listen and own your\nmusic, differently.</string>
 
     <!-- photo cropper -->
@@ -105,7 +105,7 @@
     <string name="onb_sync_push_plays_title">Push plays to YouTube history</string>
     <string name="onb_sync_push_plays_desc">What you play here shows up in your YouTube history</string>
     <string name="onb_sync_bring_history_title">Bring YouTube history here</string>
-    <string name="onb_sync_bring_history_desc">Plays from your other devices join Mochy\'s history</string>
+    <string name="onb_sync_bring_history_desc">Plays from your other devices join KM Music\'s history</string>
 
     <!-- profile -->
     <string name="onb_profile_title">Let\'s create your profile!</string>
@@ -121,7 +121,7 @@
 
     <!-- hello / done -->
     <string name="onb_hello">Hello!</string>
-    <string name="onb_welcome_to_mochy">welcome to KM Music!</string>
+    <string name="onb_welcome_to_KM Music">welcome to KM Music!</string>
     <string name="onb_all_good">You\'re good to go</string>
 
     <!-- blur warning -->
@@ -151,9 +151,9 @@
 
     <!-- new or returning -->
     <string name="onb_before_title">Before that…</string>
-    <string name="onb_new_title">I\'m new to Mochy</string>
+    <string name="onb_new_title">I\'m new to KM Music</string>
     <string name="onb_new_desc">We\'ll guide you through setting up and show you the features worth knowing.</string>
-    <string name="onb_old_title">I\'ve used Mochy before</string>
+    <string name="onb_old_title">I\'ve used KM Music before</string>
     <string name="onb_old_desc">Log in to your backup\'s cloud, or bring your data back from a file on this phone.</string>
 
     <!-- welcome back -->
@@ -164,7 +164,7 @@
     <string name="onb_import_local_desc">A compatible music-library export or backup (.zip), or a playlist .csv</string>
     <string name="onb_cloud_in_browser">Finish signing in to %1$s in your browser, then come back here.</string>
     <string name="onb_cloud_unavailable">This build can\'t sign in to %1$s.</string>
-    <string name="onb_not_a_backup">That file isn\'t a Mochy backup or a playlist .csv.</string>
+    <string name="onb_not_a_backup">That file isn\'t a KM Music backup or a playlist .csv.</string>
 
     <!-- importing music, for someone new -->
     <string name="onb_import_music_subtitle">from other platforms</string>
