@@ -59,12 +59,10 @@ import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.modules.skin.ActiveSkin
 import com.mochyy.mochymusic.ui.screens.devices.showDeviceIntegration
 import com.mochyy.mochymusic.ui.screens.settings.integrations.IntegrationsRoute
-import com.mochyy.mochymusic.constants.ProfilePicUriKey
 import com.mochyy.mochymusic.constants.SettingsGridViewKey
 import com.mochyy.mochymusic.ui.component.GlassState
 import com.mochyy.mochymusic.ui.component.SettingsHighlight
 import com.mochyy.mochymusic.ui.component.glassRoot
-import com.mochyy.mochymusic.ui.screens.search.SearchAvatar
 import com.mochyy.mochymusic.ui.screens.search.SearchField
 import com.mochyy.mochymusic.ui.screens.search.SearchGlassTopBar
 import com.mochyy.mochymusic.ui.screens.search.rememberCollapseProgress
@@ -123,7 +121,6 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
     val glassState = remember { GlassState() }
     val obscured = com.mochyy.mochymusic.LocalAppContentObscured.current
 
-    val (profilePicUri) = rememberPreference(ProfilePicUriKey, "")
     val (isGridView, setGridView) = rememberPreference(SettingsGridViewKey, true)
 
     var query by remember { mutableStateOf(TextFieldValue()) }
@@ -507,7 +504,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                     Icon(
                         painter = painterResource(R.drawable.ic_launcher_mark),
                         contentDescription = "KM Music",
-                        tint = Color(0xFF22D69A),
+                        tint = Color(0xFFE50914),
                         modifier = Modifier.size(SettingsMarkSize),
                     )
                     Text(
@@ -520,20 +517,6 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
                         maxLines = 1,
                     )
                 }
-            },
-            trailing = {
-                // at rest it sits beside the mark like the design, and drops to the search field's middle as the header folds
-                SearchAvatar(
-                    modifier = Modifier.graphicsLayer {
-                        val lift = (SettingsTitleBlockHeight / 2 - SettingsMarkSize / 2).toPx()
-                        translationY = -(1f - collapseProgress.value) * lift
-                    },
-                    imageUrl = profilePicUri.ifBlank { null },
-                    onClick = {
-                        // back to the profile page these were opened from, not a second copy of it on top
-                        if (!navController.popBackStack("settings", inclusive = false)) navController.navigateToTab("settings")
-                    },
-                )
             },
         ) {
             SearchField(
