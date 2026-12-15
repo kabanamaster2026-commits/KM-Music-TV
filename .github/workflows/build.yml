@@ -1,0 +1,55 @@
+name: Build KM Music TV
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout KM Music TV
+        uses: actions/checkout@v4
+      - name: Checkout upstream source
+        uses: actions/checkout@v4
+        with:
+          repository: realidkroo/Mochy-Music
+          ref: main
+          path: upstream
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Apply initial KM Music branding
+        working-directory: upstream
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path('app/src/main/AndroidManifest.xml')
+          if manifest.exists():
+              s = manifest.read_text()
+              s = s.replace('android:label="@string/app_name"', 'android:label="KM Music"')
+              manifest.write_text(s)
+          gradle = Path('app/build.gradle.kts')
+          if gradle.exists():
+              s = gradle.read_text()
+              s = s.replace('applicationId = "com.mochy.mochymusic"', 'applicationId = "com.kabanamaster.kmmusic"')
+              gradle.write_text(s)
+          PY
+      - name: Build ARM64 FOSS debug APK
+        working-directory: upstream
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleFossArm64Debug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KM-Music-TV-arm64-debug
+          path: upstream/app/build/outputs/apk/foss/arm64/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
