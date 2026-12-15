@@ -1,4 +1,4 @@
-name: Build KM Music TV
+name: Build KM Music TV - Forced Landscape
 
 on:
   workflow_dispatch:
