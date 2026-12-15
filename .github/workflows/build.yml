@@ -37,6 +37,10 @@ jobs:
             -keypass android \
             -dname "CN=Android Debug,O=Android,C=US" \
             -keyalg RSA -keysize 2048 -validity 10000
+      - name: Prepare transparent KM Music logo assets
+        run: |
+          python3 -m pip install --user pillow
+          python3 tools/prepare_km_logo.py
       - name: Build ARM64 FOSS debug APK
         run: |
           chmod +x gradlew
