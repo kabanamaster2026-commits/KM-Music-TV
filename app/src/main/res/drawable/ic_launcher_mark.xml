@@ -1,16 +1,2 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#44FF1744"
-        android:pathData="M54,22 A32,32 0,1 0,54 86 A32,32 0,1 0,54 22" />
-    <path
-        android:fillColor="#FFFF1744"
-        android:pathData="M54,27 A27,27 0,1 0,54 81 A27,27 0,1 0,54 27" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M47,39 Q45,38 45,42 L45,66 Q45,70 49,68 L68,57 Q72,54 68,52 Z" />
-</vector>
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/km_music_logo" android:inset="12%" />
