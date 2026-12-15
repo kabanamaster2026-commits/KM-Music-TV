@@ -440,8 +440,8 @@ private class LaunchMarkArt {
     private val mask = Path().apply { addCircle(Pivot.x, Pivot.y, SplashMaskRadius, Path.Direction.CW) }
 
     // ic_splash_mark: a white shape with a dark outline and a dark face
-    private val fill = paint(android.graphics.Color.WHITE) { style = Paint.Style.FILL }
-    private val darkOutline = paint(0xFF212121.toInt()) {
+    private val fill = paint(0xFFFF1744.toInt()) { style = Paint.Style.FILL }
+    private val darkOutline = paint(0xFF5A0010.toInt()) {
         style = Paint.Style.STROKE
         strokeWidth = 19f
         strokeJoin = Paint.Join.ROUND
