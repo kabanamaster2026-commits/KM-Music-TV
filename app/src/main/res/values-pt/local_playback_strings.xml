@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Songs imported from the phone -->
+    <string name="local_already_on_phone">Esta música já está no teu telemóvel</string>
+
+    <!-- Why a song imported from the phone couldn't play -->
+    <string name="local_error_file_gone">O ficheiro desta música não está mais no teu telemóvel. Talvez tenha sido movido ou excluído.</string>
+    <string name="local_error_access_lost">O KM Music não consegue mais abrir este ficheiro. Adicione a pasta novamente pela Biblioteca para recuperá-lo.</string>
+    <string name="local_error_permission">O KM Music precisa de permissão para ler tuas músicas e reproduzir esta faixa</string>
+    <string name="local_error_format">O KM Music ainda não consegue reproduzir este tipo de ficheiro</string>
+    <string name="local_error_damaged">Este ficheiro parece estar danificado e não pode ser reproduzido</string>
+
+    <!-- Local import -->
+    <plurals name="local_import_skipped_formats">
+        <item quantity="one">%1$d ficheiro ignorado porque o KM Music ainda não consegue reproduzi-lo (WMA, AIFF, APE, WavPack ou DSD)</item>
+        <item quantity="other">%1$d ficheiros ignorados porque o KM Music ainda não consegue reproduzi-los (WMA, AIFF, APE, WavPack ou DSD)</item>
+    </plurals>
+    <string name="local_import_folder_cap">Esta pasta tem mais de %1$d músicas, então apenas as primeiras %1$d foram importadas. Adicione as subpastas uma de cada vez para importar o restante.</string>
+    <string name="local_import_pick_folder_hint">Para tantas músicas, adicione a pasta inteira. O Android mantém o acesso a cerca de 500 ficheiros individuais; depois disso, os mais antigos deixam de funcionar.</string>
+    <plurals name="local_missing_files">
+        <item quantity="one">O ficheiro de %1$d música não está mais no teu telemóvel</item>
+        <item quantity="other">Os ficheiros de %1$d músicas não estão mais no teu telemóvel</item>
+    </plurals>
+    <string name="local_missing_remove">Remover</string>
+</resources>
