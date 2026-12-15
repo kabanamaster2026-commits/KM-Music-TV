@@ -172,7 +172,7 @@ internal fun KmBrandBadge(entrance: () -> Float = { 1f }, width: Dp = 124.dp, mo
     ) {
         Text(
             text = "KM",
-            color = Color(0xFF22D69A),
+            color = Color(0xFFE50914),
             fontSize = (width.value * 0.43f).sp,
             fontWeight = FontWeight.Black,
             letterSpacing = (-2).sp,
