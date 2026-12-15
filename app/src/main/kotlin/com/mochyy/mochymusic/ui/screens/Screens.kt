@@ -43,7 +43,8 @@ sealed class Screens(
     )
 
     companion object {
-        val MainScreens = listOf(Home, Search, Library, Settings)
+        // KM Music keeps the main navigation focused on the three essential destinations.
+        val MainScreens = listOf(Home, Search, Library)
     }
 }
 
