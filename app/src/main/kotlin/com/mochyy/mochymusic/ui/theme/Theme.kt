@@ -31,7 +31,7 @@ import com.mochyy.mochymusic.modules.skin.ActiveSkin
 import com.mochyy.mochymusic.modules.skin.ActiveTheme
 import com.mochyy.mochymusic.ui.component.FlickerTap
 
-val DefaultThemeColor = Color(0xFF8E8E8E)
+val DefaultThemeColor = Color(0xFFE50914)
 
 // mochy renders dark only, the light palette was never finished since large parts of the ui hardcode white text and dark glass so on a light mode phone the app looked broken rather than light, pinned here as one switch instead of being decided at every call site
 const val ForceDarkTheme = true
@@ -49,13 +49,13 @@ fun MochyTheme(
 
         if (darkTheme) {
             darkColorScheme(
-                primary = Color(0xFFE0E0E0),
+                primary = Color(0xFFE50914),
                 onPrimary = Color.Black,
-                primaryContainer = Color(0xFF333333),
+                primaryContainer = Color(0xFF3A080B),
                 onPrimaryContainer = Color.White,
-                secondary = Color(0xFFB0B0B0),
+                secondary = Color(0xFFFF5A63),
                 onSecondary = Color.Black,
-                secondaryContainer = Color(0xFF2C2C2C),
+                secondaryContainer = Color(0xFF2A1012),
                 onSecondaryContainer = Color.White,
                 background = Color.Black,
                 onBackground = Color.White,
@@ -67,11 +67,11 @@ fun MochyTheme(
             )
         } else {
             lightColorScheme(
-                primary = Color.Black,
+                primary = Color(0xFFB0000B),
                 onPrimary = Color.White,
                 primaryContainer = Color(0xFFE0E0E0),
                 onPrimaryContainer = Color.Black,
-                secondary = Color(0xFF333333),
+                secondary = Color(0xFF7A1118),
                 onSecondary = Color.White,
                 secondaryContainer = Color(0xFFCCCCCC),
                 onSecondaryContainer = Color.Black,
