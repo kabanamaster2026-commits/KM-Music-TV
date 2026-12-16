@@ -43,9 +43,10 @@ object WindowTurning {
     private var base = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
     private val holds = mutableListOf<Hold>()
 
-    // Experimental > Unlock landscape; off keeps the whole app upright whichever way the phone is held
+    // KM Music tablet build: keep the mobile interface in landscape on every device.
+    // Do not let the phone-oriented "Unlock landscape" preference switch the tablet back to portrait.
     fun setUnlocked(activity: Activity, unlocked: Boolean) {
-        base = if (unlocked) ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        base = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         apply(activity)
     }
 
