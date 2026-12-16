@@ -41,7 +41,6 @@ import com.mochyy.mochymusic.constants.DisableAiFilterKey
 import com.mochyy.mochymusic.constants.HapticStrength
 import com.mochyy.mochymusic.constants.HapticStrengthKey
 import com.mochyy.mochymusic.constants.HapticsEnabledKey
-import com.mochyy.mochymusic.constants.HideUpdateNoticeKey
 import com.mochyy.mochymusic.constants.LarpLevelKey
 import com.mochyy.mochymusic.constants.LarpModeKey
 import com.mochyy.mochymusic.constants.LinkResolversKey
@@ -53,7 +52,6 @@ import com.mochyy.mochymusic.constants.ProxyUrlKey
 import com.mochyy.mochymusic.constants.SYSTEM_DEFAULT
 import com.mochyy.mochymusic.constants.ShareToStreamingAppsKey
 import com.mochyy.mochymusic.constants.YtReportPlaysKey
-import com.mochyy.mochymusic.core.updater.saveUpdateNotificationsSetting
 import com.mochyy.mochymusic.i18n.AppLanguage
 import com.mochyy.mochymusic.i18n.activityOrNull
 import com.mochyy.mochymusic.linkresolver.ResolverConfigs
@@ -137,17 +135,10 @@ private fun larpItems(): List<SettingsItem> {
 
 @Composable
 private fun generalItems(): List<SettingsItem> {
-    val context = LocalContext.current
     val overlay = LocalZoomOutOverlayState.current
     val haptics = LocalMochyHaptics.current
     val (hapticsEnabled, setHapticsEnabled) = rememberPreference(HapticsEnabledKey, defaultValue = true)
     val (hapticStrength, setHapticStrength) = rememberEnumPreference(HapticStrengthKey, defaultValue = HapticStrength.GENTLE)
-    val (noticeHidden, onNoticeHidden) = rememberPreference(HideUpdateNoticeKey, defaultValue = false)
-    // the launch check's notification reads its own switch, so it follows this one too
-    val setNoticeHidden = { hidden: Boolean ->
-        onNoticeHidden(hidden)
-        saveUpdateNotificationsSetting(context, !hidden)
-    }
     return listOf(
         languageItem(),
         switchItem(
@@ -179,13 +170,6 @@ private fun generalItems(): List<SettingsItem> {
             },
             visible = hapticsEnabled,
             isSubOption = true,
-        ),
-        switchItem(
-            key = "Disable App Updates notice",
-            title = stringResource(R.string.settings_updates_notice),
-            icon = painterResource(R.drawable.update),
-            checked = noticeHidden,
-            onCheckedChange = setNoticeHidden,
         ),
     )
 }
