@@ -1061,7 +1061,7 @@ class MainActivity : ComponentActivity() {
                                 }
                             },
                             bottomBar = {
-                                // only flips on wrapped, update and app manager so normal navigation never recomposes BottomSheetPlayer
+                                // only flips on wrapped and app manager so normal navigation never recomposes BottomSheetPlayer
                                 val hideBottomChrome by remember(navController) {
                                     navController.currentBackStackEntryFlow
                                         .map { isHiddenChromeRoute(it.destination.route) }
@@ -1852,7 +1852,7 @@ private fun isHiddenChromeRoute(route: String?): Boolean =
 
 // keeps dynamic artwork colour reads out of the root activity scope so track changes don't recompose the whole app shell
 @Composable
-private fun ArtworkColorProvider/(
+private fun ArtworkColorProvider(
     colorState: androidx.compose.runtime.State<Color>,
     content: @Composable () -> Unit,
 ) {
