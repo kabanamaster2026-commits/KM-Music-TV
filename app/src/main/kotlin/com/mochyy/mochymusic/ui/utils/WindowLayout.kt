@@ -51,7 +51,8 @@ object WindowTurning {
     }
 
     internal fun hold(activity: Activity, orientation: Int): Any {
-        val hold = Hold(orientation)
+        // Temporary player/recap holds must not rotate this tablet build into portrait either.
+        val hold = Hold(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE)
         holds += hold
         apply(activity)
         return hold
