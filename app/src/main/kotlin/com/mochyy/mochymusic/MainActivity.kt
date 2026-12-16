@@ -2,14 +2,12 @@
 
 package com.mochyy.mochymusic
 
-import android.Manifest
-import android.annotation.SuppressLint
+ import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
-import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
@@ -117,10 +115,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.core.app.ActivityCompat
-import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
-import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.core.util.Consumer
 import androidx.core.view.WindowCompat
@@ -297,9 +291,6 @@ class MainActivity : ComponentActivity() {
 
     private var playerConnection by mutableStateOf<PlayerConnection?>(null)
 
-    /** Bumped when launched from an update notification; the composition opens the version sheet. */
-    private var openUpdateRequests by mutableStateOf(0)
-
     // the device link's notification asks for its sheet through this
     private var openDevicesRequests by mutableStateOf(0)
 
@@ -358,12 +349,6 @@ class MainActivity : ComponentActivity() {
         // paired phones are checked on only when at least one device is paired, keeping PhoneLinkHost lazy otherwise
         if (!isTelevision() && com.mochyy.mochymusic.link.phone.PhoneLinkHost.hasPairedDevices(this)) {
             phoneLink.get().appShown()
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1000)
-            }
         }
 
         bindService(
@@ -450,10 +435,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (intent.action == com.mochyy.mochymusic.ui.screens.update.ActionOpenUpdate) {
-            openUpdateRequests++
-            return
-        }
         if (::navController.isInitialized) {
             handleDeepLinkIntent(intent, navController)
         } else {
@@ -483,10 +464,6 @@ class MainActivity : ComponentActivity() {
                 com.mochyy.mochymusic.ui.component.TopToaster.show(note, iconRes = R.drawable.backup, durationMs = 5000L)
             }
         }
-        if (savedInstanceState == null && intent?.action == com.mochyy.mochymusic.ui.screens.update.ActionOpenUpdate) {
-            openUpdateRequests++
-        }
-
         window.decorView.layoutDirection = View.LAYOUT_DIRECTION_LTR
         WindowCompat.setDecorFitsSystemWindows(window, false)
         // upright unless landscape is unlocked in Experimental; set before the first frame, so it never opens sideways and then turns
@@ -972,12 +949,6 @@ class MainActivity : ComponentActivity() {
                     // a phone paired before android 17 can't reach its devices until it's allowed on the wi-fi again
                     val linkPaired = remember { !isTelevision() && com.mochyy.mochymusic.link.phone.PhoneLinkHost.hasPairedDevices(this@MainActivity) }
                     com.mochyy.mochymusic.link.AskForLocalNetwork(wanted = linkPaired, onGranted = { phoneLink.get().advertiseAgain() })
-                    com.mochyy.mochymusic.ui.screens.update.UpdateNotificationOpener(
-                        requests = openUpdateRequests,
-                        onOpenDevSpace = { personIndex ->
-                            navController.navigate("developer_space?person=$personIndex")
-                        },
-                    )
                         SetupWizardContainer(
                             isVisible = !setupCompleted || !onboardedHere || forceShowSetup || finishingSetup || showModulePackPrompt,
                             modulePackOnly = showModulePackPrompt && setupCompleted && onboardedHere && !forceShowSetup && !finishingSetup,
@@ -1088,7 +1059,7 @@ class MainActivity : ComponentActivity() {
                                 }
                             },
                             bottomBar = {
-                                // only flips on wrapped, update and app manager so normal navigation never recomposes BottomSheetPlayer
+                                // only flips on wrapped and app manager so normal navigation never recomposes BottomSheetPlayer
                                 val hideBottomChrome by remember(navController) {
                                     navController.currentBackStackEntryFlow
                                         .map { isHiddenChromeRoute(it.destination.route) }
@@ -1498,7 +1469,6 @@ class MainActivity : ComponentActivity() {
                     // "share song" from any menu opens here, over the app and the player
                     com.mochyy.mochymusic.ui.player.share.song.SongShareHost()
 
-                    HomeUpdatePrompt(navController = navController)
 
                     // holding the id card on the Mochy page opens this, the card flies into it
                     com.mochyy.mochymusic.ui.screens.profiles.ProfileSheetHost(profileSheet)
@@ -1874,11 +1844,8 @@ private object AppContentNeverObscured : androidx.compose.runtime.State<Boolean>
 
 val LocalHideAppChrome = staticCompositionLocalOf { mutableStateOf(false) }
 
-private const val UpdateSnoozeWindowMillis = 24L * 60L * 60L * 1000L
-
 private fun isHiddenChromeRoute(route: String?): Boolean =
     route == "wrapped" ||
-        route == "update" ||
         route?.startsWith(com.mochyy.mochymusic.ui.screens.settings.appmanager.AppManagerRoute) == true
 
 // keeps dynamic artwork colour reads out of the root activity scope so track changes don't recompose the whole app shell
@@ -1890,42 +1857,6 @@ private fun ArtworkColorProvider(
     CompositionLocalProvider(LocalArtworkColor provides colorState.value, content = content)
 }
 
-@Composable
-private fun HomeUpdatePrompt(navController: NavHostController) {
-    val onHome by remember(navController) {
-        navController.currentBackStackEntryFlow
-            .map { it.destination.route == Screens.Home.route }
-            .distinctUntilChanged()
-    }.collectAsState(initial = true)
-    if (!onHome) return
-    val (noticeHidden) = rememberPreference(com.mochyy.mochymusic.constants.HideUpdateNoticeKey, defaultValue = false)
-    if (noticeHidden) return
-
-    val updateState by com.mochyy.mochymusic.ui.screens.update.rememberUpdateState()
-
-    val (snoozedAt, setSnoozedAt) = rememberPreference(
-        com.mochyy.mochymusic.constants.UpdatePromptSnoozedAtKey,
-        defaultValue = 0L,
-    )
-    val (userName) = rememberPreference(com.mochyy.mochymusic.constants.UsernameKey, "")
-
-    var dismissed by rememberSaveable { mutableStateOf(false) }
-
-    val release = (updateState as? com.mochyy.mochymusic.core.updater.UpdateState.Available)?.release
-    val snoozeExpired = System.currentTimeMillis() - snoozedAt > UpdateSnoozeWindowMillis
-
-    if (release != null && snoozeExpired && !dismissed) {
-        com.mochyy.mochymusic.ui.screens.update.UpdatePromptSheet(
-            release = release,
-            userName = userName,
-            onSnooze = {
-                setSnoozedAt(System.currentTimeMillis())
-                dismissed = true
-            },
-            onDismiss = { dismissed = true },
-        )
-    }
-}
 val LocalPlayerAwareWindowInsets = staticCompositionLocalOf<WindowInsets> { error("No WindowInsets provided") }
 val LocalDownloadUtil = staticCompositionLocalOf<DownloadUtil> { error("No DownloadUtil provided") }
 val LocalSyncUtils = staticCompositionLocalOf<SyncUtils> { error("No SyncUtils provided") }
