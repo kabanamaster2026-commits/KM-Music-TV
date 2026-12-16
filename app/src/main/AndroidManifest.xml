@@ -258,7 +258,7 @@
             android:icon="@mipmap/ic_launcher"
             android:label="KM Music"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -275,7 +275,7 @@
             android:icon="@mipmap/app_icon_mark_white"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_white"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -292,7 +292,7 @@
             android:icon="@mipmap/app_icon_mark_black"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_black"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -309,7 +309,7 @@
             android:icon="@mipmap/app_icon_mark_material"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_material"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -326,7 +326,7 @@
             android:icon="@mipmap/app_icon_mark_transparent"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_transparent"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -343,7 +343,7 @@
             android:icon="@mipmap/app_icon_outline"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -360,7 +360,7 @@
             android:icon="@mipmap/app_icon_outline_white"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_white"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -377,7 +377,7 @@
             android:icon="@mipmap/app_icon_outline_black"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_black"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -394,7 +394,7 @@
             android:icon="@mipmap/app_icon_outline_material"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_material"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -411,7 +411,7 @@
             android:icon="@mipmap/app_icon_outline_transparent"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_transparent"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -428,7 +428,7 @@
             android:icon="@mipmap/app_icon_anime_white"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_white"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -445,7 +445,7 @@
             android:icon="@mipmap/app_icon_anime_dark"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_dark"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -462,7 +462,7 @@
             android:icon="@mipmap/app_icon_anime_material"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_material"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -479,7 +479,7 @@
             android:icon="@mipmap/app_icon_anime_transparent"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_transparent"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -497,7 +497,7 @@
             android:icon="@mipmap/app_icon_mark_custom_red"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_custom_red"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -514,7 +514,7 @@
             android:icon="@mipmap/app_icon_mark_custom_orange"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_custom_orange"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -531,7 +531,7 @@
             android:icon="@mipmap/app_icon_mark_custom_yellow"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_custom_yellow"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -548,7 +548,7 @@
             android:icon="@mipmap/app_icon_mark_custom_green"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_custom_green"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -565,7 +565,7 @@
             android:icon="@mipmap/app_icon_mark_custom_teal"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_custom_teal"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -582,7 +582,7 @@
             android:icon="@mipmap/app_icon_mark_custom_sky"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_custom_sky"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -599,7 +599,7 @@
             android:icon="@mipmap/app_icon_mark_custom_blue"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_custom_blue"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -616,7 +616,7 @@
             android:icon="@mipmap/app_icon_mark_custom_indigo"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_custom_indigo"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -633,7 +633,7 @@
             android:icon="@mipmap/app_icon_mark_custom_purple"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_custom_purple"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -650,7 +650,7 @@
             android:icon="@mipmap/app_icon_mark_custom_pink"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_custom_pink"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -667,7 +667,7 @@
             android:icon="@mipmap/app_icon_mark_custom_graphite"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_custom_graphite"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -684,7 +684,7 @@
             android:icon="@mipmap/app_icon_mark_custom_cream"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_mark_custom_cream"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -701,7 +701,7 @@
             android:icon="@mipmap/app_icon_outline_custom_red"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_custom_red"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -718,7 +718,7 @@
             android:icon="@mipmap/app_icon_outline_custom_orange"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_custom_orange"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -735,7 +735,7 @@
             android:icon="@mipmap/app_icon_outline_custom_yellow"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_custom_yellow"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -752,7 +752,7 @@
             android:icon="@mipmap/app_icon_outline_custom_green"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_custom_green"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -769,7 +769,7 @@
             android:icon="@mipmap/app_icon_outline_custom_teal"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_custom_teal"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -786,7 +786,7 @@
             android:icon="@mipmap/app_icon_outline_custom_sky"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_custom_sky"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -803,7 +803,7 @@
             android:icon="@mipmap/app_icon_outline_custom_blue"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_custom_blue"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -820,7 +820,7 @@
             android:icon="@mipmap/app_icon_outline_custom_indigo"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_custom_indigo"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -837,7 +837,7 @@
             android:icon="@mipmap/app_icon_outline_custom_purple"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_custom_purple"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -854,7 +854,7 @@
             android:icon="@mipmap/app_icon_outline_custom_pink"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_custom_pink"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -871,7 +871,7 @@
             android:icon="@mipmap/app_icon_outline_custom_graphite"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_custom_graphite"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -888,7 +888,7 @@
             android:icon="@mipmap/app_icon_outline_custom_cream"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_outline_custom_cream"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -905,7 +905,7 @@
             android:icon="@mipmap/app_icon_anime_custom_red"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_custom_red"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -922,7 +922,7 @@
             android:icon="@mipmap/app_icon_anime_custom_orange"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_custom_orange"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -939,7 +939,7 @@
             android:icon="@mipmap/app_icon_anime_custom_yellow"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_custom_yellow"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -956,7 +956,7 @@
             android:icon="@mipmap/app_icon_anime_custom_green"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_custom_green"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -973,7 +973,7 @@
             android:icon="@mipmap/app_icon_anime_custom_teal"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_custom_teal"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -990,7 +990,7 @@
             android:icon="@mipmap/app_icon_anime_custom_sky"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_custom_sky"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1007,7 +1007,7 @@
             android:icon="@mipmap/app_icon_anime_custom_blue"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_custom_blue"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1024,7 +1024,7 @@
             android:icon="@mipmap/app_icon_anime_custom_indigo"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_custom_indigo"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1041,7 +1041,7 @@
             android:icon="@mipmap/app_icon_anime_custom_purple"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_custom_purple"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1058,7 +1058,7 @@
             android:icon="@mipmap/app_icon_anime_custom_pink"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_custom_pink"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1075,7 +1075,7 @@
             android:icon="@mipmap/app_icon_anime_custom_graphite"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_custom_graphite"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1092,7 +1092,7 @@
             android:icon="@mipmap/app_icon_anime_custom_cream"
             android:label="KM Music"
             android:roundIcon="@mipmap/app_icon_anime_custom_cream"
-            android:targetActivity=".ui.tv.TvActivity"
+            android:targetActivity=".MainActivity"
             android:screenOrientation="landscape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
